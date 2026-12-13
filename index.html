@@ -1,0 +1,3863 @@
+<!DOCTYPE html>
+<html lang="id" dir="ltr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Warung TANPA NAMA — If Taste Could Speak, Name Would No Longer Matter</title>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Playfair Display & Signature Calligraphy (Alex Brush / Great Vibes) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Monochrome Design System Tokens -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            canvas: '#F6F6F6',
+            surface: '#FFFFFF',
+            subtle: '#F3F3F3',
+            hairline: '#E5E5E5',
+            ink: '#0A0A0A',
+            charcoal: '#555555',
+            muted: '#888888',
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            signature: ['"Photograph Signature"', '"Alex Brush"', '"Great Vibes"', 'cursive'],
+          },
+          boxShadow: {
+            app: '0 20px 60px -15px rgba(0, 0, 0, 0.08)',
+            card: '0 4px 20px -4px rgba(0, 0, 0, 0.05)',
+            float: '0 10px 25px -5px rgba(10, 10, 10, 0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #F6F6F6;
+      color: #0A0A0A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Hide scrollbar for clean horizontal category & popular scrollers */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Smooth card entrance animation */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-card {
+      animation: fadeUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Custom subtle scrollbar on desktop outer shell */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6F6F6;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4D4;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-ink selection:bg-ink selection:text-white min-h-screen flex justify-center">
+
+  <!-- ===================================================================== -->
+  <!-- CENTERED APP CONTAINER (Refined Mobile-First Frame on Desktop)        -->
+  <!-- ===================================================================== -->
+  <div class="w-full max-w-[540px] md:max-w-[680px] lg:max-w-[760px] bg-surface min-h-screen md:my-6 md:rounded-[32px] md:border md:border-hairline md:shadow-app relative flex flex-col overflow-x-clip">
+
+    <!-- =================================================================== -->
+    <!-- 1. STICKY TOP HEADER (Stacked Signature Title + Lang + Logo Right)  -->
+    <!-- =================================================================== -->
+    <header class="sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-hairline/70 px-5 pt-3.5 pb-3">
+      <div class="flex items-center justify-between gap-2">
+        
+        <!-- Left: Stacked "Warung" (Signature Script) above "TANPA NAMA" -->
+        <div class="flex flex-col items-start min-w-0">
+          <span class="font-signature text-[28px] sm:text-[32px] text-ink leading-[0.85] -mb-0.5 select-none">
+            Warung
+          </span>
+          <h1 class="text-2xl sm:text-[27px] font-black tracking-[0.05em] uppercase text-ink leading-none">
+            TANPA NAMA
+          </h1>
+          <p data-i18n="headerSubtitle" class="text-[11px] font-semibold tracking-[0.08em] uppercase text-charcoal mt-1.5">
+            Makanan Lokal Indonesia &bull; 100% Halal
+          </p>
+        </div>
+
+        <!-- Right: Language Selector Pill + Custom Architectural House SVG Logo -->
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="open-lang-btn"
+            type="button"
+            class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-subtle hover:bg-ink hover:text-white border border-hairline text-xs font-bold text-ink transition-colors duration-200 active:scale-95"
+            aria-label="Pilih Bahasa"
+          >
+            <span id="current-lang-flag" class="text-xs leading-none">🇮🇩</span>
+            <span id="current-lang-code">ID</span>
+            <svg class="w-3 h-3 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+
+          <a
+            href="#"
+            class="shrink-0 p-1 rounded-2xl hover:bg-subtle transition-colors group"
+            aria-label="Logo Warung Tanpa Nama"
+          >
+            <svg
+              class="w-16 h-12 sm:w-[72px] sm:h-[54px] text-black transition-transform duration-300 group-hover:scale-105"
+              viewBox="0 0 160 120"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- Pitched Roof Chevron -->
+              <path
+                d="M10 56L80 12L150 56"
+                stroke="currentColor"
+                stroke-width="9"
+                stroke-linecap="square"
+                stroke-linejoin="miter"
+              />
+              <!-- Thick Vertical Stem Forming "T" Connected to Left Roof Slope -->
+              <rect x="29" y="42" width="11" height="53" fill="currentColor" />
+              <!-- Stacked Bold Geometric Letters: ANPA / NAMA -->
+              <text
+                x="46"
+                y="66"
+                fill="currentColor"
+                font-family="'Plus Jakarta Sans', Arial, sans-serif"
+                font-weight="800"
+                font-size="25"
+                letter-spacing="1.5"
+              >
+                ANPA
+              </text>
+              <text
+                x="46"
+                y="93"
+                fill="currentColor"
+                font-family="'Plus Jakarta Sans', Arial, sans-serif"
+                font-weight="800"
+                font-size="25"
+                letter-spacing="1.5"
+              >
+                NAMA
+              </text>
+              <!-- Thick Horizontal Foundation Bar -->
+              <rect x="29" y="101" width="102" height="8.5" fill="currentColor" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Branch / Location Interactive Bar -->
+      <div class="mt-3 pt-2.5 border-t border-hairline/70 flex items-center justify-between gap-2">
+        <button
+          id="branch-selector-btn"
+          type="button"
+          class="flex items-center gap-2 text-start group min-w-0 flex-1 py-0.5"
+          aria-label="Pilih Lokasi Cabang Warung"
+        >
+          <span class="w-6 h-6 rounded-full bg-ink text-white flex items-center justify-center shrink-0">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+              <circle cx="12" cy="11" r="2" fill="currentColor" />
+            </svg>
+          </span>
+          <div class="min-w-0 flex-1">
+            <span data-i18n="branchLabel" class="block text-[10px] font-semibold uppercase tracking-[0.14em] text-muted leading-none">
+              Cabang Warung
+            </span>
+            <div class="flex items-center gap-1 mt-0.5">
+              <span id="active-branch-text" class="text-xs sm:text-[13px] font-semibold text-ink truncate">
+                Jl. Raya Uluwatu Pecatu No. 9, Ungasan
+              </span>
+              <svg class="w-3.5 h-3.5 text-ink shrink-0 transition-transform group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+          </div>
+        </button>
+
+        <!-- Quick Halal Pill -->
+        <span class="shrink-0 px-2.5 py-1 rounded-full border border-hairline bg-subtle text-[10px] font-bold tracking-wider uppercase text-ink">
+          100% HALAL
+        </span>
+      </div>
+
+      <!-- Real-Time Search Bar -->
+      <div class="mt-3 relative">
+        <label for="search-input" class="sr-only">Cari menu makanan</label>
+        <input
+          id="search-input"
+          type="text"
+          data-i18n-placeholder="searchPlaceholder"
+          placeholder="Cari nasi goreng, mie ayam, lalapan, bihun..."
+          class="w-full h-11 ps-4 pe-11 rounded-full bg-subtle border border-hairline text-sm text-ink placeholder:text-muted focus:outline-none focus:bg-surface focus:border-ink transition-all"
+        />
+        <!-- Clear Button (hidden when empty) -->
+        <button
+          id="clear-search-btn"
+          type="button"
+          class="hidden absolute end-10 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full text-muted hover:text-ink hover:bg-hairline/60 flex items-center justify-center text-base transition-colors"
+          aria-label="Hapus pencarian"
+        >
+          &times;
+        </button>
+        <!-- Magnifying Glass Icon -->
+        <span class="absolute end-3.5 top-1/2 -translate-y-1/2 text-ink pointer-events-none">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="7" />
+            <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+          </svg>
+        </span>
+      </div>
+    </header>
+
+    <!-- =================================================================== -->
+    <!-- MAIN CONTENT SCROLL AREA                                            -->
+    <!-- =================================================================== -->
+    <main class="flex-1 px-5 pt-4 pb-28 space-y-6">
+
+      <!-- 2. MONOCHROME EDITORIAL HERO BANNER CARD -->
+      <section class="relative rounded-3xl bg-ink text-white p-5 sm:p-6 overflow-hidden shadow-card">
+        <!-- Subtle Architectural Grid Lines Decoration -->
+        <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#FFFFFF 1px, transparent 1px); background-size: 16px 16px;"></div>
+
+        <div class="relative z-10 flex items-center justify-between gap-4">
+          <div class="flex-1 min-w-0">
+            <span data-i18n="headerSubtitle" class="inline-block text-[10px] font-bold uppercase tracking-[0.18em] text-white/75 mb-2">
+              Makanan Lokal Indonesia &bull; 100% Halal
+            </span>
+
+            <!-- Signature English Tagline -->
+            <h2 class="font-serif italic text-xl sm:text-2xl md:text-[26px] font-semibold text-white leading-snug tracking-tight">
+              “If Taste Could Speak, Name Would No Longer Matter”
+            </h2>
+
+            <p data-i18n="heroSub" class="text-xs text-white/75 mt-2 leading-relaxed max-w-md">
+              Racikan rempah asli Indonesia yang dimasak segar setiap pesanan. Sederhana tampilannya, jujur rasanya.
+            </p>
+
+            <div class="mt-4 flex items-center gap-2.5 flex-wrap">
+              <a
+                href="#menu-section"
+                class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white text-ink hover:bg-neutral-200 text-xs font-bold tracking-wide transition-colors active:scale-95"
+              >
+                <span data-i18n="heroCta">Pesan Sekarang</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+              <button
+                id="hero-location-btn"
+                type="button"
+                class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full border border-white/25 hover:border-white text-white text-xs font-medium transition-colors"
+              >
+                <span data-i18n="heroBranchBtn">2 Cabang Ungasan</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- High-Contrast Real Full-Color Hero Dish Photo Frame -->
+          <div class="hidden sm:block w-28 h-28 md:w-32 md:h-32 shrink-0 rounded-2xl border-2 border-white/20 overflow-hidden shadow-lg bg-neutral-800">
+            <img
+              src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=400&q=80"
+              alt="Nasi Goreng Spesial Warung Tanpa Nama"
+              class="w-full h-full object-cover"
+              onerror="this.onerror=null;this.src='https://placehold.co/300x300/18181b/ffffff?text=Tanpa+Nama';"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. HORIZONTAL CATEGORY SCROLLER (Black & White Icons Only) -->
+      <section aria-label="Kategori Menu">
+        <div class="flex items-center justify-between mb-3">
+          <h3 data-i18n="categoryHeading" class="text-sm font-bold tracking-tight text-ink">
+            Kategori Menu
+          </h3>
+          <span id="category-count-pill" class="text-[11px] font-medium text-muted">
+            12 Kategori
+          </span>
+        </div>
+
+        <div
+          id="category-scroller"
+          class="flex items-start gap-3 overflow-x-auto no-scrollbar pb-1"
+          role="tablist"
+        >
+          <!-- 12 Category Icon Cards rendered via JS -->
+        </div>
+      </section>
+
+      <!-- 4. POPULAR / BEST SELLER HIGHLIGHTS STRIP (Shown when browsing 'Best Seller') -->
+      <section id="featured-strip-section" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <h3 data-i18n="popularHeading" class="text-base font-bold text-ink">
+              Favorit Pelanggan
+            </h3>
+            <span class="px-2 py-0.5 rounded-full bg-ink text-white text-[10px] font-bold uppercase tracking-wider">
+              Top
+            </span>
+          </div>
+          <button
+            id="view-all-menu-btn"
+            type="button"
+            class="text-xs font-semibold text-ink hover:text-charcoal inline-flex items-center gap-1 transition-colors"
+          >
+            <span data-i18n="viewAll">Lihat Semua</span>
+            <span>&rarr;</span>
+          </button>
+        </div>
+
+        <div
+          id="popular-carousel"
+          class="flex items-stretch gap-3.5 overflow-x-auto no-scrollbar pb-1"
+        >
+          <!-- Horizontal compact cards rendered via JS -->
+        </div>
+      </section>
+
+      <!-- 5. MAIN MENU CATALOG SECTION -->
+      <section id="menu-section" class="space-y-3.5 scroll-mt-44">
+        <div class="flex items-center justify-between border-b border-hairline pb-2.5">
+          <div>
+            <h3 id="active-category-title" class="text-base sm:text-lg font-bold text-ink">
+              Best Seller
+            </h3>
+            <p id="menu-result-subtitle" class="text-xs text-muted mt-0.5">
+              Menampilkan hidangan terlaris Warung Tanpa Nama
+            </p>
+          </div>
+          <button
+            id="show-all-filter-btn"
+            type="button"
+            class="px-3 py-1.5 rounded-full border border-hairline bg-subtle hover:border-ink text-[11px] font-semibold text-ink transition-colors"
+          >
+            <span data-i18n="allItemsBtn">Semua Menu</span>
+          </button>
+        </div>
+
+        <!-- Menu Items Grid -->
+        <div
+          id="menu-grid"
+          class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"
+        >
+          <!-- Menu cards injected dynamically -->
+        </div>
+
+        <!-- Empty Search State -->
+        <div
+          id="empty-state"
+          class="hidden py-12 px-5 text-center rounded-3xl border border-hairline bg-subtle/60"
+        >
+          <p data-i18n="emptyTitle" class="text-base font-bold text-ink">
+            Menu tidak ditemukan
+          </p>
+          <p data-i18n="emptyDesc" class="text-xs text-muted mt-1 max-w-xs mx-auto">
+            Coba kata kunci lain atau pilih kategori menu yang tersedia di atas.
+          </p>
+          <button
+            id="reset-search-btn"
+            type="button"
+            class="mt-4 px-5 py-2 rounded-full bg-ink text-white text-xs font-semibold hover:bg-charcoal transition-colors"
+          >
+            <span data-i18n="resetBtn">Tampilkan Semua Menu</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. WARUNG LOCATIONS & CONTACT FOOTER CARD -->
+      <section class="rounded-3xl border border-hairline bg-subtle/70 p-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-muted">
+              UNGASAN &bull; BALI
+            </span>
+            <h4 data-i18n="ourBranchesTitle" class="text-base font-bold text-ink mt-0.5">
+              Lokasi Warung Tanpa Nama
+            </h4>
+          </div>
+          <a
+            href="https://wa.me/6281999989431"
+            target="_blank"
+            data-i18n="contactUs"
+            rel="noopener noreferrer"
+            class="px-3.5 py-2 rounded-full bg-ink text-white text-xs font-semibold hover:bg-charcoal transition-colors"
+          >
+            TANYA & PESAN
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Branch 1 -->
+          <div class="p-3.5 rounded-2xl bg-surface border border-hairline flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded-md bg-ink text-white text-[10px] font-bold uppercase">
+                Cabang 01
+              </span>
+              <p class="text-xs font-bold text-ink mt-2">
+                Jl. Raya Uluwatu Pecatu No. 9, Ungasan
+              </p>
+              <p class="text-[11px] text-muted mt-1">
+                Kec. Kuta Selatan, Kabupaten Badung, Bali
+              </p>
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Jl.+Raya+Uluwatu+Pecatu+No.9,+Ungasan,+Bali"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-ink underline underline-offset-4 hover:text-charcoal"
+            >
+              <span data-i18n="openMaps">Buka Google Maps</span> &rarr;
+            </a>
+          </div>
+
+          <!-- Branch 2 -->
+          <div class="p-3.5 rounded-2xl bg-surface border border-hairline flex flex-col justify-between">
+            <div>
+              <span class="inline-block px-2 py-0.5 rounded-md bg-ink text-white text-[10px] font-bold uppercase">
+                Cabang 02
+              </span>
+              <p class="text-xs font-bold text-ink mt-2">
+                Jl. Batu Pageh No. 39A, Ungasan
+              </p>
+              <p class="text-[11px] text-muted mt-1">
+                Kec. Kuta Selatan, Kabupaten Badung, Bali
+              </p>
+            </div>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Jl.+Batu+Pageh+No.39A,+Ungasan,+Bali"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="mt-3 inline-flex items-center gap-1 text-[11px] font-bold text-ink underline underline-offset-4 hover:text-charcoal"
+            >
+              <span data-i18n="openMaps">Buka Google Maps</span> &rarr;
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- =================================================================== -->
+    <!-- 7. STICKY BOTTOM APP NAVIGATION BAR (5 Items + Elevated Cart)       -->
+    <!-- =================================================================== -->
+    <nav
+      class="sticky bottom-0 z-30 bg-surface/95 backdrop-blur-md border-t border-hairline px-3 py-2"
+      aria-label="Navigasi Bawah"
+    >
+      <div class="grid grid-cols-5 items-center text-center">
+        <!-- 1. Home -->
+        <button
+          id="nav-home-btn"
+          type="button"
+          class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-ink font-bold transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5Z" stroke-linejoin="round" />
+          </svg>
+          <span data-i18n="navHome" class="text-[10px] mt-1">Beranda</span>
+        </button>
+
+        <!-- 2. All Menu -->
+        <button
+          id="nav-menu-btn"
+          type="button"
+          class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-muted hover:text-ink font-medium transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
+            <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5" />
+            <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5" />
+            <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" />
+          </svg>
+          <span data-i18n="navMenu" class="text-[10px] mt-1">Menu</span>
+        </button>
+
+        <!-- 3. Elevated Center Circular Black Cart Button -->
+        <div class="flex justify-center -mt-6">
+          <button
+            id="nav-cart-btn"
+            type="button"
+            class="relative w-14 h-14 rounded-full bg-ink text-white shadow-float flex items-center justify-center hover:scale-105 active:scale-95 transition-transform border-4 border-surface"
+            aria-label="Buka Keranjang Pesanan"
+          >
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="20" r="1.5" fill="currentColor" />
+              <circle cx="18" cy="20" r="1.5" fill="currentColor" />
+              <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <span
+              id="cart-badge-count"
+              class="absolute -top-1 -end-1 min-w-[20px] h-5 px-1 rounded-full bg-white text-ink border-2 border-ink text-[11px] font-extrabold flex items-center justify-center"
+            >
+              0
+            </span>
+          </button>
+        </div>
+
+        <!-- 4. Locations -->
+        <button
+          id="nav-location-btn"
+          type="button"
+          class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-muted hover:text-ink font-medium transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <path d="M12 21s-6-5.33-6-10a6 6 0 1 1 12 0c0 4.67-6 10-6 10Z" />
+            <circle cx="12" cy="11" r="2" />
+          </svg>
+          <span data-i18n="navLocation" class="text-[10px] mt-1">Lokasi</span>
+        </button>
+
+        <!-- 5. Language -->
+        <button
+          id="nav-lang-btn"
+          type="button"
+          class="flex flex-col items-center justify-center py-1.5 rounded-2xl text-muted hover:text-ink font-medium transition-colors"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18" />
+          </svg>
+          <span data-i18n="navLanguage" class="text-[10px] mt-1">Bahasa</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: MULTI-LANGUAGE SELECTOR (8 Major World Languages)            -->
+  <!-- ===================================================================== -->
+  <div
+    id="lang-modal"
+    class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div id="lang-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-md bg-surface rounded-t-3xl sm:rounded-3xl border border-hairline p-6 shadow-2xl animate-card">
+      <div class="flex items-center justify-between pb-4 border-b border-hairline">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">LANGUAGE / BAHASA</span>
+          <h3 data-i18n="selectLangTitle" class="text-lg font-bold text-ink mt-0.5">
+            Pilih Bahasa Tampilan
+          </h3>
+        </div>
+        <button
+          id="close-lang-btn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-subtle hover:bg-ink hover:text-white flex items-center justify-center text-lg font-semibold transition-colors"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div id="lang-options-grid" class="grid grid-cols-2 gap-2.5 mt-4 max-h-[60vh] overflow-y-auto">
+        <!-- 8 Languages populated via JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: BRANCH / LOCATION SELECTOR & MAPS MODAL                      -->
+  <!-- ===================================================================== -->
+  <div
+    id="location-modal"
+    class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div id="location-backdrop" class="fixed inset-0 bg-black/50 backdrop-blur-[2px]"></div>
+    <div class="relative z-10 w-full max-w-md bg-surface rounded-t-3xl sm:rounded-3xl border border-hairline p-6 shadow-2xl animate-card">
+      <div class="flex items-center justify-between pb-4 border-b border-hairline">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">WARUNG TANPA NAMA</span>
+          <h3 data-i18n="chooseBranchTitle" class="text-lg font-bold text-ink mt-0.5">
+            Pilih Cabang Warung
+          </h3>
+        </div>
+        <button
+          id="close-location-btn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-subtle hover:bg-ink hover:text-white flex items-center justify-center text-lg font-semibold transition-colors"
+          aria-label="Tutup"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="space-y-3 mt-4">
+        <!-- Branch Option 1 -->
+        <div
+          data-branch-card="0"
+          class="branch-option-card p-4 rounded-2xl border-2 border-ink bg-subtle/40 cursor-pointer transition-all"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-ink text-white text-[10px] font-bold uppercase">
+                Cabang 01 &bull; Ungasan
+              </span>
+              <p class="text-sm font-bold text-ink mt-2">
+                Jl. Raya Uluwatu Pecatu No. 9, Ungasan
+              </p>
+              <p class="text-xs text-muted mt-0.5">
+                Buka Setiap Hari &bull; 10.00 – 22.00 WITA
+              </p>
+            </div>
+            <span class="branch-check w-6 h-6 rounded-full bg-ink text-white flex items-center justify-center text-xs font-bold shrink-0">
+              ✓
+            </span>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-hairline flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-ink">Klik untuk pilih cabang ini</span>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Jl.+Raya+Uluwatu+Pecatu+No.9,+Ungasan,+Bali"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="event.stopPropagation()"
+              class="text-[11px] font-bold text-ink underline"
+            >
+              Google Maps &rarr;
+            </a>
+          </div>
+        </div>
+
+        <!-- Branch Option 2 -->
+        <div
+          data-branch-card="1"
+          class="branch-option-card p-4 rounded-2xl border border-hairline bg-surface hover:border-ink cursor-pointer transition-all"
+        >
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-subtle border border-hairline text-ink text-[10px] font-bold uppercase">
+                Cabang 02 &bull; Ungasan
+              </span>
+              <p class="text-sm font-bold text-ink mt-2">
+                Jl. Batu Pageh No. 39A, Ungasan
+              </p>
+              <p class="text-xs text-muted mt-0.5">
+                Buka Setiap Hari &bull; 10.00 – 22.00 WITA
+              </p>
+            </div>
+            <span class="branch-check hidden w-6 h-6 rounded-full bg-ink text-white flex items-center justify-center text-xs font-bold shrink-0">
+              ✓
+            </span>
+          </div>
+          <div class="mt-3 pt-2.5 border-t border-hairline flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-muted">Klik untuk pilih cabang ini</span>
+            <a
+              href="https://www.google.com/maps/search/?api=1&query=Jl.+Batu+Pageh+No.39A,+Ungasan,+Bali"
+              target="_blank"
+              rel="noopener noreferrer"
+              onclick="event.stopPropagation()"
+              class="text-[11px] font-bold text-ink underline"
+            >
+              Google Maps &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- DRAWER 3: SLIDE-UP CART & AUTOMATIC WHATSAPP CHECKOUT                 -->
+  <!-- ===================================================================== -->
+  <div
+    id="cart-drawer"
+    class="fixed inset-0 z-50 hidden items-end justify-center"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div id="cart-backdrop" class="fixed inset-0 bg-black/55 backdrop-blur-[2px]"></div>
+
+    <div class="relative z-10 w-full max-w-[540px] md:max-w-[640px] bg-surface rounded-t-[32px] border-t border-x border-hairline shadow-2xl flex flex-col max-h-[90vh] animate-card">
+      <!-- Handle Bar -->
+      <div class="w-12 h-1.5 rounded-full bg-hairline mx-auto mt-3"></div>
+
+      <!-- Drawer Header -->
+      <div class="px-6 py-4 border-b border-hairline flex items-center justify-between">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-muted">
+            WHATSAPP ORDER &bull; +62 819-9998-9431
+          </span>
+          <h3 data-i18n="cartTitle" class="text-xl font-extrabold text-ink mt-0.5">
+            Keranjang Pesanan
+          </h3>
+        </div>
+        <button
+          id="close-cart-btn"
+          type="button"
+          class="w-9 h-9 rounded-full bg-subtle hover:bg-ink hover:text-white flex items-center justify-center text-lg font-semibold transition-colors"
+          aria-label="Tutup Keranjang"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Scrollable Cart Body -->
+      <div class="flex-1 overflow-y-auto px-6 py-4 space-y-5">
+        
+        <!-- Empty Cart Message -->
+        <div id="cart-empty-view" class="py-12 text-center">
+          <div class="w-14 h-14 rounded-full bg-subtle border border-hairline mx-auto flex items-center justify-center text-ink mb-3">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+              <circle cx="9" cy="20" r="1.5" />
+              <circle cx="18" cy="20" r="1.5" />
+              <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.8a1 1 0 0 0 1-.8L21 7H6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <p data-i18n="cartEmptyTitle" class="text-base font-bold text-ink">
+            Keranjang Anda masih kosong
+          </p>
+          <p data-i18n="cartEmptyDesc" class="text-xs text-muted mt-1 max-w-xs mx-auto">
+            Silakan tekan tombol "+" pada hidangan favorit Anda untuk mulai memesan.
+          </p>
+          <button
+            id="cart-browse-btn"
+            type="button"
+            class="mt-5 px-6 py-2.5 rounded-full bg-ink text-white text-xs font-bold tracking-wide hover:bg-charcoal transition-colors"
+          >
+            <span data-i18n="browseMenuBtn">Pilih Menu Sekarang</span>
+          </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items-wrapper" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <span data-i18n="selectedItemsLabel" class="text-xs font-bold uppercase tracking-wider text-muted">
+              Daftar Hidangan
+            </span>
+            <button
+              id="clear-all-cart-btn"
+              type="button"
+              class="text-xs font-semibold text-muted hover:text-ink underline"
+            >
+              <span data-i18n="clearCartBtn">Hapus Semua</span>
+            </button>
+          </div>
+          <div id="cart-items-list" class="space-y-2.5">
+            <!-- Cart line items injected here -->
+          </div>
+        </div>
+
+        <!-- Order Details Form -->
+        <div id="cart-order-form" class="hidden pt-4 border-t border-hairline space-y-4">
+          <!-- Branch Selection -->
+          <div>
+            <label for="order-branch-select" data-i18n="selectBranchInputLabel" class="block text-xs font-bold text-ink mb-1.5">
+              Pilih Cabang Warung Tanpa Nama
+            </label>
+            <select
+              id="order-branch-select"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-subtle border border-hairline text-xs sm:text-sm font-semibold text-ink focus:outline-none focus:border-ink"
+            >
+              <option value="Jl. Raya Uluwatu Pecatu No. 9, Ungasan">Jl. Raya Uluwatu Pecatu No. 9, Ungasan</option>
+              <option value="Jl. Batu Pageh No. 39A, Ungasan">Jl. Batu Pageh No. 39A, Ungasan</option>
+            </select>
+          </div>
+
+          <!-- Order Type Pills -->
+          <div>
+            <span data-i18n="orderTypeLabel" class="block text-xs font-bold text-ink mb-1.5">
+              Metode Pemesanan
+            </span>
+            <div class="grid grid-cols-3 gap-2" id="order-type-group">
+              <button
+                type="button"
+                data-order-type="Dine-In (Makan di Tempat)"
+                class="order-type-btn py-2 px-2 rounded-xl border-2 border-ink bg-ink text-white text-[11px] font-bold text-center transition-all"
+              >
+                Dine-In
+              </button>
+              <button
+                type="button"
+                data-order-type="Takeaway (Bungkus)"
+                class="order-type-btn py-2 px-2 rounded-xl border border-hairline bg-subtle text-ink text-[11px] font-semibold text-center transition-all"
+              >
+                Takeaway
+              </button>
+              <button
+                type="button"
+                data-order-type="Delivery (Pesan Antar)"
+                class="order-type-btn py-2 px-2 rounded-xl border border-hairline bg-subtle text-ink text-[11px] font-semibold text-center transition-all"
+              >
+                Delivery
+              </button>
+            </div>
+          </div>
+
+          <!-- Name & Table/Address -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="input-customer-name" data-i18n="customerNameLabel" class="block text-xs font-bold text-ink mb-1">
+                Nama Pemesan *
+              </label>
+              <input
+                id="input-customer-name"
+                type="text"
+                placeholder="Contoh: Bli Pratama"
+                class="w-full px-3.5 py-2.5 rounded-xl bg-subtle border border-hairline text-sm text-ink placeholder:text-muted focus:outline-none focus:bg-surface focus:border-ink"
+              />
+            </div>
+            <div>
+              <label for="input-table-address" data-i18n="tableAddressLabel" class="block text-xs font-bold text-ink mb-1">
+                No. Meja / Alamat Antar
+              </label>
+              <input
+                id="input-table-address"
+                type="text"
+                placeholder="Contoh: Meja 05 / Villa..."
+                class="w-full px-3.5 py-2.5 rounded-xl bg-subtle border border-hairline text-sm text-ink placeholder:text-muted focus:outline-none focus:bg-surface focus:border-ink"
+              />
+            </div>
+          </div>
+
+          <!-- Optional Notes -->
+          <div>
+            <label for="input-order-notes" data-i18n="notesLabel" class="block text-xs font-bold text-ink mb-1">
+              Catatan Pesanan (Pedas, Tanpa Daun Bawang, dll)
+            </label>
+            <input
+              id="input-order-notes"
+              type="text"
+              placeholder="Contoh: Pedas sedang, kerupuk dipisah..."
+              class="w-full px-3.5 py-2.5 rounded-xl bg-subtle border border-hairline text-sm text-ink placeholder:text-muted focus:outline-none focus:bg-surface focus:border-ink"
+            />
+          </div>
+
+          <!-- Inline Validation Alert -->
+          <p id="cart-validation-error" class="hidden text-xs font-semibold text-white bg-ink px-3.5 py-2.5 rounded-xl">
+            Mohon isi Nama Pemesan terlebih dahulu sebelum mengirim pesanan ke WhatsApp.
+          </p>
+        </div>
+      </div>
+
+      <!-- Sticky Drawer Footer -->
+      <div id="cart-drawer-footer" class="hidden px-6 py-4 bg-subtle/80 border-t border-hairline space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <span data-i18n="totalPaymentLabel" class="block text-xs text-muted font-medium">
+              Total Pembayaran
+            </span>
+            <span id="cart-grand-total" class="text-xl font-extrabold text-ink">
+              Rp 0
+            </span>
+          </div>
+          <span id="cart-total-qty-text" class="text-xs font-semibold text-muted">
+            0 Item
+          </span>
+        </div>
+
+        <button
+          id="send-whatsapp-btn"
+          type="button"
+          class="w-full py-3.5 px-5 rounded-full bg-ink hover:bg-charcoal text-white text-sm font-bold flex items-center justify-center gap-2.5 shadow-lg transition-all active:scale-[0.99]"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <span data-i18n="waCheckoutBtn">Pesan Otomatis via WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Subtle Floating Toast -->
+  <div
+    id="toast-box"
+    class="fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-ink text-white text-xs font-semibold shadow-lg opacity-0 pointer-events-none transition-opacity duration-200"
+  >
+    Ditambahkan ke keranjang
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- APPLICATION JAVASCRIPT (Catalog, Multilingual Engine & WA Ordering)   -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      // Official Warung Tanpa Nama WhatsApp Number
+      const WA_PHONE = '6281999989431';
+
+      // Two Ungasan Branches
+      const BRANCHES = [
+        'Jl. Raya Uluwatu Pecatu No. 9, Ungasan',
+        'Jl. Batu Pageh No. 39A, Ungasan',
+      ];
+
+      // 8 Major World Languages Configuration
+      const LANGUAGES = [
+        { code: 'ID', name: 'Indonesia', flag: '🇮🇩', dir: 'ltr' },
+        { code: 'EN', name: 'English', flag: '🇬🇧', dir: 'ltr' },
+        { code: 'ZH', name: '中文 (Mandarin)', flag: '🇨🇳', dir: 'ltr' },
+        { code: 'JA', name: '日本語 (Japanese)', flag: '🇯🇵', dir: 'ltr' },
+        { code: 'AR', name: 'العربية (Arabic)', flag: '🇸🇦', dir: 'rtl' },
+        { code: 'KO', name: '한국어 (Korean)', flag: '🇰🇷', dir: 'ltr' },
+        { code: 'RU', name: 'Русский (Russian)', flag: '🇷🇺', dir: 'ltr' },
+        { code: 'FR', name: 'Français (French)', flag: '🇫🇷', dir: 'ltr' },
+      ];
+
+      // Translations Dictionary
+      const I18N = {
+        ID: {
+          headerSubtitle: 'Makanan Lokal Indonesia • 100% Halal',
+          branchLabel: 'Cabang Warung',
+          searchPlaceholder: 'Cari nasi goreng, mie ayam, lalapan, bihun...',
+          heroSub: 'Racikan rempah asli Indonesia yang dimasak segar setiap pesanan. Sederhana tampilannya, jujur rasanya.',
+          heroCta: 'Pesan Sekarang',
+          heroBranchBtn: '2 Cabang Ungasan',
+          categoryHeading: 'Kategori Menu',
+          categoryCount: '12 Kategori',
+          popularHeading: 'Favorit Pelanggan',
+          viewAll: 'Lihat Semua',
+          allItemsBtn: 'Semua Menu',
+          emptyTitle: 'Menu tidak ditemukan',
+          emptyDesc: 'Coba kata kunci lain atau pilih kategori menu yang tersedia di atas.',
+          resetBtn: 'Tampilkan Semua Menu',
+          ourBranchesTitle: 'Lokasi Warung Tanpa Nama',
+          openMaps: 'Buka Google Maps',
+          navHome: 'Beranda',
+          navMenu: 'Menu',
+          navLocation: 'Lokasi',
+          navLanguage: 'Bahasa',
+          selectLangTitle: 'Pilih Bahasa Tampilan',
+          chooseBranchTitle: 'Pilih Cabang Warung',
+          cartTitle: 'Keranjang Pesanan',
+          cartEmptyTitle: 'Keranjang Anda masih kosong',
+          cartEmptyDesc: 'Silakan tekan tombol "+" pada hidangan favorit Anda untuk mulai memesan.',
+          browseMenuBtn: 'Pilih Menu Sekarang',
+          selectedItemsLabel: 'Daftar Hidangan',
+          clearCartBtn: 'Hapus Semua',
+          selectBranchInputLabel: 'Pilih Cabang Warung Tanpa Nama',
+          orderTypeLabel: 'Metode Pemesanan',
+          customerNameLabel: 'Nama Pemesan *',
+          tableAddressLabel: 'No. Meja / Alamat Antar',
+          notesLabel: 'Catatan Pesanan (Pedas, Tanpa Daun Bawang, dll)',
+          totalPaymentLabel: 'Total Pembayaran',
+          waCheckoutBtn: 'Pesan Otomatis via WhatsApp',
+          showingAll: 'Menampilkan seluruh {n} hidangan halal',
+          showingCat: 'Menampilkan {n} hidangan kategori {cat}',
+          toastRemoved: '{item} dihapus',
+          toastCleared: 'Keranjang dikosongkan',
+          toastBranch: 'Cabang warung diperbarui',
+          contactUs: 'TANYA & PESAN',
+        },
+        EN: {
+          headerSubtitle: 'Indonesian Local Food • 100% Halal',
+          branchLabel: 'Warung Branch',
+          searchPlaceholder: 'Search fried rice, chicken noodles, lalapan, bihun...',
+          heroSub: 'Authentic Indonesian spices cooked fresh to order. Minimalist in name, unforgettable in flavor.',
+          heroCta: 'Order Now',
+          heroBranchBtn: '2 Ungasan Branches',
+          categoryHeading: 'Menu Categories',
+          categoryCount: '12 Categories',
+          popularHeading: 'Popular Now',
+          viewAll: 'View All',
+          allItemsBtn: 'All Items',
+          emptyTitle: 'No dishes found',
+          emptyDesc: 'Try another keyword or select a category above.',
+          resetBtn: 'Show All Menu',
+          ourBranchesTitle: 'Warung Tanpa Nama Locations',
+          openMaps: 'Open Google Maps',
+          navHome: 'Home',
+          navMenu: 'Menu',
+          navLocation: 'Locations',
+          navLanguage: 'Language',
+          selectLangTitle: 'Select Display Language',
+          chooseBranchTitle: 'Choose Warung Branch',
+          cartTitle: 'Your Order Cart',
+          cartEmptyTitle: 'Your cart is currently empty',
+          cartEmptyDesc: 'Tap the "+" button on your favorite dishes to start ordering.',
+          browseMenuBtn: 'Browse Menu',
+          selectedItemsLabel: 'Selected Dishes',
+          clearCartBtn: 'Clear All',
+          selectBranchInputLabel: 'Select Warung Branch',
+          orderTypeLabel: 'Order Method',
+          customerNameLabel: 'Customer Name *',
+          tableAddressLabel: 'Table No. / Delivery Address',
+          notesLabel: 'Order Notes (Spicy level, no scallions, etc.)',
+          totalPaymentLabel: 'Total Payment',
+          waCheckoutBtn: 'Order Automatically via WhatsApp',
+          showingAll: 'Showing all {n} halal dishes',
+          showingCat: 'Showing {n} dishes in {cat}',
+          toastRemoved: 'Removed {item}',
+          toastCleared: 'Cart cleared',
+          toastBranch: 'Warung branch updated',
+          contactUs: 'ASK & ORDER',
+        },
+        ZH: {
+          headerSubtitle: '印尼本地美食 • 100% 清真认证',
+          branchLabel: '分店地址',
+          searchPlaceholder: '搜索炒饭、鸡肉面、炸鸡套餐、米粉...',
+          heroSub: '现点现炒的印尼地道香料风味。无名之店，唯有纯粹美味。',
+          heroCta: '立即点餐',
+          heroBranchBtn: '乌鲁瓦图两家分店',
+          categoryHeading: '菜品分类',
+          categoryCount: '12 个分类',
+          popularHeading: '热门推荐',
+          viewAll: '查看全部',
+          allItemsBtn: '全部菜品',
+          emptyTitle: '未找到相关菜品',
+          emptyDesc: '请尝试其他关键词或选择上方分类。',
+          resetBtn: '显示全部菜单',
+          ourBranchesTitle: 'Tanpa Nama 门店地址',
+          openMaps: '打开谷歌地图',
+          navHome: '首页',
+          navMenu: '菜单',
+          navLocation: '门店',
+          navLanguage: '语言',
+          selectLangTitle: '选择显示语言',
+          chooseBranchTitle: '选择点餐分店',
+          cartTitle: '点餐购物车',
+          cartEmptyTitle: '购物车还是空的',
+          cartEmptyDesc: '点击菜品旁的 “+” 按钮即可加入购物车。',
+          browseMenuBtn: '去点餐',
+          selectedItemsLabel: '已选菜品',
+          clearCartBtn: '清空',
+          selectBranchInputLabel: '选择门店',
+          orderTypeLabel: '用餐方式',
+          customerNameLabel: '顾客姓名 *',
+          tableAddressLabel: '桌号 / 配送地址',
+          notesLabel: '备注（辣度、不要葱等）',
+          totalPaymentLabel: '应付总额',
+          waCheckoutBtn: '通过 WhatsApp 自动下单',
+          showingAll: '共显示 {n} 道清真美食',
+          showingCat: '{cat} 分类下共 {n} 道菜品',
+          toastRemoved: '已移除 {item}',
+          toastCleared: '购物车已清空',
+          toastBranch: '门店已更新',
+          contactUs: '咨询与点餐',
+        },
+        JA: {
+          headerSubtitle: 'インドネシアのローカルフード • 100% ハラール',
+          branchLabel: '店舗を選択',
+          searchPlaceholder: 'ナシゴレン、ミーアヤム、ララパン、ビーフンを検索...',
+          heroSub: '注文ごとに作りたての本格インドネシアスパイス料理。名前を超えた本物の味わい。',
+          heroCta: '今すぐ注文',
+          heroBranchBtn: 'ウンガサン2店舗',
+          categoryHeading: 'カテゴリー',
+          categoryCount: '12 カテゴリー',
+          popularHeading: '人気メニュー',
+          viewAll: 'すべて見る',
+          allItemsBtn: '全メニュー',
+          emptyTitle: 'メニューが見つかりません',
+          emptyDesc: '別のキーワードで検索するかカテゴリーを選択してください。',
+          resetBtn: 'すべてのメニューを表示',
+          ourBranchesTitle: 'Warung Tanpa Nama 店舗案内',
+          openMaps: 'Googleマップを開く',
+          navHome: 'ホーム',
+          navMenu: 'メニュー',
+          navLocation: '店舗情報',
+          navLanguage: '言語',
+          selectLangTitle: '表示言語を選択',
+          chooseBranchTitle: '店舗を選択してください',
+          cartTitle: 'ご注文カート',
+          cartEmptyTitle: 'カートは空です',
+          cartEmptyDesc: 'お好きな料理の「+」ボタンを押して追加してください。',
+          browseMenuBtn: 'メニューを選ぶ',
+          selectedItemsLabel: '選択した料理',
+          clearCartBtn: 'すべて削除',
+          selectBranchInputLabel: '注文店舗',
+          orderTypeLabel: '注文方法',
+          customerNameLabel: 'お名前 *',
+          tableAddressLabel: 'テーブル番号 / 配達先住所',
+          notesLabel: '備考（辛さ調整、ネギ抜きなど）',
+          totalPaymentLabel: 'お支払い合計',
+          waCheckoutBtn: 'WhatsAppで自動注文する',
+          showingAll: '全 {n} 品のハラール料理を表示中',
+          showingCat: '{cat} の料理 {n} 品を表示中',
+          toastRemoved: '{item} を削除しました',
+          toastCleared: 'カートを空にしました',
+          toastBranch: '店舗を変更しました',
+          contactUs: 'お問い合わせ・注文',
+        },
+        AR: {
+          headerSubtitle: 'أطباق إندونيسية محلية • حلال 100%',
+          branchLabel: 'فرع المطعم',
+          searchPlaceholder: 'ابحث عن ناسي جورينج، نودلز، لالابان، بيهون...',
+          heroSub: 'توابل إندونيسية أصيلة تُطهى طازجة عند الطلب. بساطة الاسم وروعة المذاق.',
+          heroCta: 'اطلب الآن',
+          heroBranchBtn: 'فرعان في أونغاسان',
+          categoryHeading: 'أقسام القائمة',
+          categoryCount: '12 قسماً',
+          popularHeading: 'الأكثر طلباً',
+          viewAll: 'عرض الكل',
+          allItemsBtn: 'جميع الأطباق',
+          emptyTitle: 'لم يتم العثور على أطباق',
+          emptyDesc: 'جرب كلمة بحث أخرى أو اختر قسماً من الأعلى.',
+          resetBtn: 'إظهار جميع الأطباق',
+          ourBranchesTitle: 'فروع وارونغ تانبا ناما',
+          openMaps: 'افتح خرائط جوجل',
+          navHome: 'الرئيسية',
+          navMenu: 'القائمة',
+          navLocation: 'المواقع',
+          navLanguage: 'اللغة',
+          selectLangTitle: 'اختر لغة العرض',
+          chooseBranchTitle: 'اختر فرع المطعم',
+          cartTitle: 'سلة الطلبات',
+          cartEmptyTitle: 'سلة الطلبات فارغة حالياً',
+          cartEmptyDesc: 'اضغط على زر "+" لإضافة أطباقك المفضلة.',
+          browseMenuBtn: 'تصفح القائمة',
+          selectedItemsLabel: 'الأطباق المختارة',
+          clearCartBtn: 'مسح الكل',
+          selectBranchInputLabel: 'اختر الفرع',
+          orderTypeLabel: 'طريقة الطلب',
+          customerNameLabel: 'اسم العميل *',
+          tableAddressLabel: 'رقم الطاولة / عنوان التوصيل',
+          notesLabel: 'ملاحظات إضافية (مستوى الحرارة، إلخ)',
+          totalPaymentLabel: 'المجموع الكلي',
+          waCheckoutBtn: 'اطلب تلقائياً عبر واتساب',
+          showingAll: 'عرض جميع الأطباق الحلال ({n})',
+          showingCat: 'عرض {n} أطباق في قسم {cat}',
+          toastRemoved: 'تم حذف {item}',
+          toastCleared: 'تم إفراغ السلة',
+          toastBranch: 'تم تحديث الفرع',
+          contactUs: 'تاستفسر واطلب',
+        },
+        KO: {
+          headerSubtitle: '인도네시아 로컬 푸드 • 100% 할랄',
+          branchLabel: '매장 지점',
+          searchPlaceholder: '나시고렝, 미아얌, 랄라판, 비훈 검색...',
+          heroSub: '주문 즉시 조리하는 정통 인도네시아 향신료 요리. 이름보다 깊은 맛의 울림.',
+          heroCta: '지금 주문하기',
+          heroBranchBtn: '웅아산 2개 지점',
+          categoryHeading: '메뉴 카테고리',
+          categoryCount: '12개 카테고리',
+          popularHeading: '인기 메뉴',
+          viewAll: '전체 보기',
+          allItemsBtn: '전체 메뉴',
+          emptyTitle: '검색 결과가 없습니다',
+          emptyDesc: '다른 검색어를 입력하거나 위 카테고리를 선택해 주세요.',
+          resetBtn: '전체 메뉴 보기',
+          ourBranchesTitle: 'Tanpa Nama 매장 위치',
+          openMaps: '구글 지도 열기',
+          navHome: '홈',
+          navMenu: '메뉴',
+          navLocation: '위치',
+          navLanguage: '언어',
+          selectLangTitle: '표시 언어 선택',
+          chooseBranchTitle: '주문할 지점 선택',
+          cartTitle: '장바구니',
+          cartEmptyTitle: '장바구니가 비어 있습니다',
+          cartEmptyDesc: '원하시는 메뉴의 "+" 버튼을 눌러 담아주세요.',
+          browseMenuBtn: '메뉴 둘러보기',
+          selectedItemsLabel: '선택한 메뉴',
+          clearCartBtn: '전체 삭제',
+          selectBranchInputLabel: '지점 선택',
+          orderTypeLabel: '주문 방식',
+          customerNameLabel: '주문자 성함 *',
+          tableAddressLabel: '테이블 번호 / 배달 주소',
+          notesLabel: '요청사항 (맵기 조절 등)',
+          totalPaymentLabel: '총 결제 금액',
+          waCheckoutBtn: 'WhatsApp으로 자동 주문',
+          showingAll: '총 {n}개의 할랄 메뉴 표시 중',
+          showingCat: '{cat} 카테고리 {n}개 메뉴',
+          toastRemoved: '{item} 삭제됨',
+          toastCleared: '장바구니를 비웠습니다',
+          toastBranch: '매장 지점이 변경되었습니다',
+          contactUs: '문의 및 주문',
+        },
+        RU: {
+          headerSubtitle: 'Местная индонезийская еда • 100% Халяль',
+          branchLabel: 'Филиал кафе',
+          searchPlaceholder: 'Поиск: наси горенг, лапша, лалапан, бихун...',
+          heroSub: 'Аутентичные индонезийские специи, свежее приготовление. Имя не важно, когда говорит вкус.',
+          heroCta: 'Заказать сейчас',
+          heroBranchBtn: '2 филиала в Унгасане',
+          categoryHeading: 'Категории меню',
+          categoryCount: '12 категорий',
+          popularHeading: 'Популярное сейчас',
+          viewAll: 'Все блюда',
+          allItemsBtn: 'Всё меню',
+          emptyTitle: 'Блюда не найдены',
+          emptyDesc: 'Попробуйте другой запрос или выберите категорию выше.',
+          resetBtn: 'Показать всё меню',
+          ourBranchesTitle: 'Адреса Warung Tanpa Nama',
+          openMaps: 'Открыть Google Карты',
+          navHome: 'Главная',
+          navMenu: 'Меню',
+          navLocation: 'Адреса',
+          navLanguage: 'Язык',
+          selectLangTitle: 'Выберите язык',
+          chooseBranchTitle: 'Выберите филиал',
+          cartTitle: 'Корзина заказа',
+          cartEmptyTitle: 'Ваша корзина пуста',
+          cartEmptyDesc: 'Нажмите «+» на понравившемся блюде, чтобы добавить его.',
+          browseMenuBtn: 'Выбрать блюда',
+          selectedItemsLabel: 'Выбранные блюда',
+          clearCartBtn: 'Очистить',
+          selectBranchInputLabel: 'Выберите филиал',
+          orderTypeLabel: 'Способ получения',
+          customerNameLabel: 'Ваше имя *',
+          tableAddressLabel: 'Номер столика / Адрес доставки',
+          notesLabel: 'Комментарий к заказу (острота и т.д.)',
+          totalPaymentLabel: 'Итого к оплате',
+          waCheckoutBtn: 'Заказать через WhatsApp',
+          showingAll: 'Показаны все {n} халяльных блюд',
+          showingCat: 'Показано {n} блюд в категории {cat}',
+          toastRemoved: 'Удалено: {item}',
+          toastCleared: 'Корзина очищена',
+          toastBranch: 'Филиал обновлён',
+          contactUs: 'Спросить и заказать',
+        },
+        FR: {
+          headerSubtitle: 'Cuisine Locale Indonésienne • 100% Halal',
+          branchLabel: 'Adresse du Warung',
+          searchPlaceholder: 'Rechercher riz frit, nouilles, lalapan, bihun...',
+          heroSub: 'Épices indonésiennes authentiques cuisinées à la minute. Quand le goût parle, le nom importe peu.',
+          heroCta: 'Commander',
+          heroBranchBtn: '2 Adresses à Ungasan',
+          categoryHeading: 'Catégories',
+          categoryCount: '12 Catégories',
+          popularHeading: 'Populaires',
+          viewAll: 'Tout voir',
+          allItemsBtn: 'Tout le menu',
+          emptyTitle: 'Aucun plat trouvé',
+          emptyDesc: 'Essayez un autre mot-clé ou sélectionnez une catégorie.',
+          resetBtn: 'Afficher tout le menu',
+          ourBranchesTitle: 'Adresses Warung Tanpa Nama',
+          openMaps: 'Ouvrir Google Maps',
+          navHome: 'Accueil',
+          navMenu: 'Menu',
+          navLocation: 'Adresses',
+          navLanguage: 'Langue',
+          selectLangTitle: 'Choisir la langue',
+          chooseBranchTitle: 'Choisir l’adresse du Warung',
+          cartTitle: 'Votre Panier',
+          cartEmptyTitle: 'Votre panier est vide',
+          cartEmptyDesc: 'Appuyez sur « + » sur vos plats préférés pour commander.',
+          browseMenuBtn: 'Parcourir le menu',
+          selectedItemsLabel: 'Plats sélectionnés',
+          clearCartBtn: 'Tout effacer',
+          selectBranchInputLabel: 'Choisir le restaurant',
+          orderTypeLabel: 'Type de commande',
+          customerNameLabel: 'Votre nom *',
+          tableAddressLabel: 'N° de table / Adresse de livraison',
+          notesLabel: 'Notes (Niveau épicé, sans oignons, etc.)',
+          totalPaymentLabel: 'Total à payer',
+          waCheckoutBtn: 'Commander via WhatsApp',
+          showingAll: 'Affichage des {n} plats halal',
+          showingCat: 'Affichage de {n} plats dans {cat}',
+          toastRemoved: '{item} retiré',
+          toastCleared: 'Panier vidé',
+          toastBranch: 'Adresse mise à jour',
+          contactUs: 'QUESTIONS & COMMANDEA',
+        },
+      };
+
+      // 12 Categories Matching the Reference Menu Book + Best Seller (Monochrome Black & White Icons)
+      const CATEGORIES = [
+        {
+          id: 'Best Seller',
+          label: 'Best Seller',
+          labels: {
+            ID: 'Best Seller',
+            EN: 'Best Seller',
+            ZH: '热销推荐',
+            JA: '人気No.1',
+            AR: 'الأكثر مبيعاً',
+            KO: '베스트셀러',
+            RU: 'Хиты продаж',
+            FR: 'Top Ventes',
+          },
+          svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1L12 16.9l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke-linejoin="round"/></svg>`,
+        },
+        {
+          id: 'Nasi Goreng',
+          label: 'Nasi Goreng',
+          labels: {
+            ID: 'Nasi Goreng',
+            EN: 'Fried Rice',
+            ZH: '印尼炒饭',
+            JA: 'ナシゴレン',
+            AR: 'أرز مقلي',
+            KO: '나시고렝',
+            RU: 'Жареный рис',
+            FR: 'Riz Frit',
+          },
+          svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 13h16c0 4.4-3.6 7-8 7s-8-2.6-8-7Z" stroke-linejoin="round"/><path d="M6 13c1-3.5 11-3.5 12 0"/><circle cx="10" cy="9" r="1.2" fill="currentColor"/><circle cx="14" cy="8.5" r="1.2" fill="currentColor"/><path d="M9 20h6" stroke-linecap="round"/></svg>`,
+        },
+        {
+          id: 'Kuwetiau Goreng',
+          label: 'Kuwetiau Goreng',
+          labels: {
+            ID: 'Kuwetiau Goreng',
+            EN: 'Fried Kuwetiau',
+            ZH: '炒河粉',
+            JA: 'クエティアオ',
+            AR: 'نودلز عريضة',
+            KO: '퀘티아우',
+            RU: 'Рисовая лапша',
+            FR: 'Nouilles Plates',
+          },
+          svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 14h16c0 3.8-3.6 6-8 6s-8-2.2-8-6Z"/><path d="M6 11c2-2 4 2 6 0s4 2 6 0" stroke-linecap="round"/><path d="M6 8c2-2 4 2 6 0s4 2 6 0" stroke-linecap="round"/></svg>`,
+        },
+        {
+          id: 'Mie Goreng',
+          label: 'Mie Goreng',
+          labels: {
+            ID: 'Mie Goreng',
+            EN: 'Fried Noodles',
+            ZH: '印尼炒面',
+            JA: 'ミーゴレン',
+            AR: 'نودلز مقلية',
+            KO: '미고렝',
+            RU: 'Жареная лапша',
+            FR: 'Nouilles Sautées',
+          },
+          svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 5h18M3 8h18" stroke-linecap="round"/><path d="M7 8v6M11 8v7M15 8v6" stroke-linecap="round"/><path d="M5 15h14c0 3.5-3.1 5-7 5s-7-1.5-7-5Z"/></svg>`,
+        },
+        {
+          id: 'Mie Ayam',
+          label: 'Mie Ayam',
+          labels: {
+            ID: 'Mie Ayam',
+            EN: 'Chicken Noodles',
+            ZH: '鸡肉拌面',
+            JA: 'ミーアヤム',
+            AR: 'نودلز دجاج',
+            KO: '미아얌 (닭국수)',
+            RU: 'Лапша с курицей',
+            FR: 'Nouilles Poulet',
+          },
+          svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 13h16c0 4.4-3.6 7-8 7s-8-2.6-8-7Z"/><path d="M7 13c0-3 2-5 5-5s5 2 5 5"/><path d="M15 5l4-2M16 8l4-1" stroke-linecap="round"/></svg>`,
+        },
+        {
+          id: 'Bakso',
+          label: 'Bakso',
+          labels: {
+            ID: 'Bakso',
+            EN: 'Meatball',
+            ZH: '牛肉丸汤',
+            JA: 'バクソ (肉団子)',
+            AR: 'كرات اللحم',
+            KO: '박소 (미트볼)',
+            RU: 'Фрикадельки',
+            FR: 'Boulettes Bakso',
+          },
+          svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 13h16c0 4.4-3.6 7-8 7s-8-2.6-8-7Z"/><circle cx="9" cy="10" r="2.5"/><circle cx="15" cy="10" r="2.5"/><circle cx="12" cy="7.5" r="2"/></svg>`,
+        },
+        {
+          id: 'Capcay',
+          label: 'Capcay',
+          labels: {
+            ID: 'Capcay',
+            EN: 'Mixed Veggie Stir-Fry',
+            ZH: '炒杂菜',
+            JA: 'チャプチャイ',
+            AR: 'خضار سوتيه',
+            KO: '찹차이 (야채)',
+            RU: 'Овощное рагу',
+            FR: 'Légumes Sautés',
+          },
+          svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 14h16c0 3.8-3.6 6-8 6s-8-2.2-8-6Z"/><path d="M9 14c-1-3 1-6 3-6s4 3 3 6"/><path d="M7 11c-1.5-1-1.5-3 0-4M17 11c1.5-1 1.5-3 0-4" stroke-linecap="round"/></svg>`,
+        },
+        {
+          id: 'Lalapan Paket',
+          label: 'Lalapan Paket',
+          labels: {
+            ID: 'Lalapan Paket',
+            EN: 'Fresh Veggies Meal',
+            ZH: '印尼炸鸡鲜蔬套餐',
+            JA: 'ララパン定食',
+            AR: 'وجبة لالابان',
+            KO: '랄라판 정식',
+            RU: 'Сеты Лалапан',
+            FR: 'Formules Lalapan',
+          },
+          svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><ellipse cx="12" cy="14" rx="8" ry="5"/><path d="M8 13c1.5-2.5 5-2.5 6.5 0" stroke-linecap="round"/><circle cx="15.5" cy="14.5" r="1.3" fill="currentColor"/><path d="M7 11c0-2 2-3.5 4-3.5" stroke-linecap="round"/></svg>`,
+        },
+        {
+          id: 'Bihun',
+          label: 'Bihun',
+          labels: {
+            ID: 'Bihun',
+            EN: 'Rice Noodles',
+            ZH: '炒米粉',
+            JA: 'ビーフン',
+            AR: 'شعيرية الأرز',
+            KO: '비훈 (쌀국수)',
+            RU: 'Рисовая вермишель',
+            FR: 'Vermicelles Bihun',
+          },
+          svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 14h16c0 3.8-3.6 6-8 6s-8-2.2-8-6Z"/><path d="M6 12c1.5-1.5 3 1.5 4.5 0s3 1.5 4.5 0 3 1.5 3 0" stroke-linecap="round"/><path d="M7 9.5c1.5-1.5 3 1.5 4.5 0s3 1.5 4.5 0" stroke-linecap="round"/></svg>`,
+        },
+        {
+          id: 'Menu Lain',
+          label: 'Menu Lain',
+          labels: {
+            ID: 'Menu Lain',
+            EN: 'Other Menu',
+            ZH: '其他招牌菜',
+            JA: 'その他メニュー',
+            AR: 'أطباق أخرى',
+            KO: '기타 메뉴',
+            RU: 'Другие блюда',
+            FR: 'Autres Plats',
+          },
+          svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 13h16c0 4.4-3.6 7-8 7s-8-2.6-8-7Z"/><path d="M8 7c0-1.5 1-2 1-3.5M12 7c0-1.5 1-2 1-3.5M16 7c0-1.5 1-2 1-3.5" stroke-linecap="round"/><path d="M16 10l4-4" stroke-linecap="round"/></svg>`,
+        },
+        {
+          id: 'Minuman',
+          label: 'Minuman',
+          labels: {
+            ID: 'Minuman',
+            EN: 'Drinks',
+            ZH: '清爽饮品',
+            JA: 'ドリンク',
+            AR: 'المشروبات',
+            KO: '음료',
+            RU: 'Напитки',
+            FR: 'Boissons',
+          },
+          svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M7 8h10l-1 12H8L7 8Z" stroke-linejoin="round"/><path d="M6 8h12M14 8l2-4h2" stroke-linecap="round"/><path d="M8 13h8" stroke-linecap="round"/></svg>`,
+        },
+        {
+          id: 'Tambahan',
+          label: 'Tambahan',
+          labels: {
+            ID: 'Tambahan',
+            EN: 'Add-On',
+            ZH: '加料小食',
+            JA: 'トッピング',
+            AR: 'إضافات',
+            KO: '추가 메뉴',
+            RU: 'Добавки',
+            FR: 'Suppléments',
+          },
+          svg: `<svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="12" cy="12" r="8"/><path d="M12 8.5v7M8.5 12h7" stroke-linecap="round"/></svg>`,
+        },
+      ];
+
+      // Complete 88 Authentic Warung Dishes from Reference Menu Book with Warung-Style Real Photos & 8-Language Translations
+      const MENU_ITEMS = [
+        // ==================== 1. NASI GORENG (13 ITEMS) ====================
+        {
+          id: 'nasgor-kambing',
+          name: 'Nasi Goreng Kambing',
+          category: 'Nasi Goreng',
+          bestSeller: true,
+          price: 30000,
+          image: 'images/Nasi Goreng Kambing.jpeg',
+          desc: 'Nasi, daging kambing empuk berbumbu rempah, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Lamb Fried Rice', 'Wok-fried rice with tender spiced lamb, fresh vegetables, and scrambled eggs.'],
+            ZH: ['香料羊肉炒饭', '香嫩香料羊肉搭配新鲜蔬菜和炒蛋大火炒制。'],
+            JA: ['ラム肉のナシゴレン', 'スパイス香る柔らかいラム肉、野菜、炒り卵の焼き飯。'],
+            AR: ['أرز مقلي بلحم الضأن', 'أرز مقلي مع لحم ضأن طري متبل وخضروات وبيض مخفوق.'],
+            KO: ['양고기 나시고렝', '향신료로 맛을 낸 부드러운 양고기와 야채, 스크램블 에그를 넣은 볶음밥.'],
+            RU: ['Жареный рис с бараниной', 'Жареный рис с нежной пряной бараниной, овощами и яичницей-болтуньей.'],
+            FR: ['Riz Frit à l’Agneau', 'Riz sauté au wok avec agneau épicé tendre, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'nasgor-sapi',
+          name: 'Nasi Goreng Daging Sapi',
+          category: 'Nasi Goreng',
+          bestSeller: true,
+          price: 30000,
+          image: 'images/Nasi Goreng Daging Sapi.jpeg',
+          desc: 'Nasi goreng gurih dengan potongan daging sapi, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Beef Fried Rice', 'Savory fried rice with tender beef slices, vegetables, and scrambled eggs.'],
+            ZH: ['牛肉炒饭', '鲜嫩牛肉片搭配时令蔬菜和炒蛋的经典炒饭。'],
+            JA: ['牛肉のナシゴレン', '柔らかい牛肉スライス、野菜、炒り卵が入った香ばしいチャーハン。'],
+            AR: ['أرز مقلي بلحم البقر', 'أرز مقلي شهي مع شرائح لحم البقر والخضروات والبيض المخفوق.'],
+            KO: ['소고기 나시고렝', '부드러운 소고기 슬라이스와 야채, 계란이 어우러진 고소한 볶음밥.'],
+            RU: ['Жареный рис с говядиной', 'Ароматный жареный рис с кусочками говядины, овощами и яйцом.'],
+            FR: ['Riz Frit au Bœuf', 'Riz sauté savoureux avec lamelles de bœuf, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'nasgor-udang',
+          name: 'Nasi Goreng Udang (Seafood)',
+          category: 'Nasi Goreng',
+          bestSeller: true,
+          price: 30000,
+          image: 'images/Nasi Goreng Udang (Seafood).jpeg',
+          desc: 'Nasi goreng seafood dengan udang segar, sayuran, dan telur orak-arik.',
+          t: {
+            EN: ['Shrimp (Seafood) Fried Rice', 'Wok-fried rice with fresh shrimp, vegetables, and scrambled eggs.'],
+            ZH: ['鲜虾海鲜炒饭', '新鲜大虾搭配爽脆蔬菜和炒蛋的锅气炒饭。'],
+            JA: ['海老シーフードのナシゴレン', 'プリプリの海老、野菜、炒り卵を強火で炒めた海鮮チャーハン。'],
+            AR: ['أرز مقلي بالروبيان والمأكولات البحرية', 'أرز مقلي مع روبيان طازج وخضروات وبيض مخفوق.'],
+            KO: ['새우 해물 나시고렝', '신선한 새우와 야채, 스크램블 에그를 넣고 볶아낸 해물 볶음밥.'],
+            RU: ['Жареный рис с креветками', 'Жареный рис со свежими креветками, овощами и яйцом.'],
+            FR: ['Riz Frit aux Crevettes', 'Riz sauté au wok avec crevettes fraîches, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'nasgor-cabe-ijo',
+          name: 'Nasi Goreng Cabe Ijo',
+          category: 'Nasi Goreng',
+          bestSeller: false,
+          price: 25000,
+          image: 'images/Nasi Goreng Cabe Ijo.jpeg',
+          desc: 'Nasi goreng pedas gurih dengan sambal cabai hijau ulek, sayuran, dan telur.',
+          t: {
+            EN: ['Green Chili Fried Rice (Bold, Spicy Flavor)', 'Fragrant spicy fried rice tossed with crushed green chili, vegetables, and eggs.'],
+            ZH: ['香辣青椒炒饭', '现捣青辣椒搭配蔬菜与鸡蛋炒制，香辣开胃。'],
+            JA: ['青唐辛子のナシゴレン (ピリ辛)', '青唐辛子ペーストの爽やかな辛さがクセになる野菜と卵の炒飯。'],
+            AR: ['أرز مقلي بالفلفل الأخضر الحار', 'أرز مقلي حار وغني بالنكهة مع الفلفل الأخضر المهروس والخضروات والبيض.'],
+            KO: ['청고추 나시고렝 (매콤한 맛)', '으깬 풋고추의 알싸한 매운맛과 야채, 계란이 어우러진 볶음밥.'],
+            RU: ['Жареный рис с зелёным чили', 'Пикантный острый жареный рис с толчёным зелёным перцем чили, овощами и яйцом.'],
+            FR: ['Riz Frit au Piment Vert', 'Riz sauté relevé au piment vert pilé, légumes et œufs.'],
+          },
+        },
+        {
+          id: 'nasgor-bakso-sapi',
+          name: 'Nasi Goreng Bakso Sapi',
+          category: 'Nasi Goreng',
+          bestSeller: false,
+          price: 30000,
+          image: 'images/nasi goreng bakso sapi.jpeg',
+          desc: 'Nasi goreng dengan irisan bakso daging sapi kenyal, sayuran, dan telur orak-arik.',
+          t: {
+            EN: ['Beef Meatball Fried Rice', 'Savory fried rice with sliced beef meatballs, vegetables, and scrambled eggs.'],
+            ZH: ['牛肉丸炒饭', '弹牙牛肉丸切片搭配蔬菜与炒蛋的美味炒饭。'],
+            JA: ['牛肉団子のナシゴレン', 'ジューシーな牛肉団子スライス、野菜、炒り卵の焼き飯。'],
+            AR: ['أرز مقلي بكرات اللحم البقري', 'أرز مقلي مع شرائح كرات اللحم البقري والخضروات والبيض المخفوق.'],
+            KO: ['소고기 완자 나시고렝', '쫄깃한 소고기 완자 슬라이스와 야채, 계란을 함께 볶은 볶음밥.'],
+            RU: ['Жареный рис с говяжьими фрикадельками', 'Жареный рис с ломтиками говяжьих фрикаделек, овощами и яйцом.'],
+            FR: ['Riz Frit aux Boulettes de Bœuf', 'Riz sauté avec tranches de boulettes de bœuf, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'nasgor-bakso-ayam',
+          name: 'Nasi Goreng Bakso Ayam',
+          category: 'Nasi Goreng',
+          bestSeller: false,
+          price: 25000,
+          image: 'images/Nasi Goreng Bakso Ayam.jpeg',
+          desc: 'Nasi goreng dengan potongan bakso ayam gurih, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Chicken Meatball Fried Rice', 'Fried rice tossed with sliced chicken meatballs, fresh vegetables, and scrambled eggs.'],
+            ZH: ['鸡肉丸炒饭', '鲜香鸡肉丸切片搭配蔬菜和炒蛋炒制而成。'],
+            JA: ['鶏肉団子のナシゴレン', '鶏肉団子スライス、野菜、炒り卵を使った優しい味わいのチャーハン。'],
+            AR: ['أرز مقلي بكرات الدجاج', 'أرز مقلي مع شرائح كرات الدجاج والخضروات والبيض المخفوق.'],
+            KO: ['닭고기 완자 나시고렝', '담백한 닭고기 완자 슬라이스와 야채, 계란을 넣은 볶음밥.'],
+            RU: ['Жареный рис с куриными фрикадельками', 'Жареный рис с куриными фрикадельками, овощами и яйцом.'],
+            FR: ['Riz Frit aux Boulettes de Poulet', 'Riz sauté avec boulettes de poulet, légumes frais et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'nasgor-ayam',
+          name: 'Nasi Goreng Ayam',
+          category: 'Nasi Goreng',
+          bestSeller: false,
+          price: 23000,
+          image: 'images/Nasi Goreng Ayam.jpeg',
+          desc: 'Nasi goreng klasik warung dengan suwiran daging ayam, sayuran, dan telur orak-arik.',
+          t: {
+            EN: ['Chicken Fried Rice', 'Classic warung-style fried rice with tender chicken, vegetables, and scrambled eggs.'],
+            ZH: ['经典鸡肉炒饭', '传统大排档风味鸡肉炒饭，配爽脆蔬菜与炒蛋。'],
+            JA: ['チキン・ナシゴレン', '鶏肉、野菜、炒り卵を炒めたワルン定番のチキンチャーハン。'],
+            AR: ['أرز مقلي بالدجاج', 'أرز مقلي كلاسيكي مع قطع الدجاج والخضروات والبيض المخفوق.'],
+            KO: ['치킨 나시고렝', '부드러운 닭고기와 야채, 스크램블 에그가 들어간 정통 와룽 볶음밥.'],
+            RU: ['Жареный рис с курицей', 'Классический жареный рис с курицей, овощами и яйцом.'],
+            FR: ['Riz Frit au Poulet', 'Riz sauté classique façon warung avec poulet, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'nasgor-kampung',
+          name: 'Nasi Goreng Kampung',
+          category: 'Nasi Goreng',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/Nasi Goreng Kampung.jpeg',
+          desc: 'Nasi goreng bumbu ulek tradisional dengan ayam, cabai pedas mantap, dan sayuran.',
+          t: {
+            EN: ['Village Fried Rice (Bold, Spicy Flavor)', 'Traditional village-style fried rice with chicken, ground spices, chilies, and vegetables.'],
+            ZH: ['印尼风味乡巴佬炒饭', '传统手捣香料与辣椒炒制，配鸡肉与时蔬，风味浓郁微辣。'],
+            JA: ['田舎風ナシゴレン (ピリ辛)', 'すり潰した伝統スパイスと唐辛子が効いた鶏肉と野菜のピリ辛焼き飯。'],
+            AR: ['أرز مقلي ريفي حار', 'أرز مقلي على الطريقة الريفية التقليدية مع الدجاج والتوابل المطحونة والخضروات.'],
+            KO: ['깜풍 시골식 나시고렝', '전통 향신료와 고추를 빻아 닭고기, 야채와 함께 볶아낸 매콤한 볶음밥.'],
+            RU: ['Деревенский жареный рис', 'Традиционный острый жареный рис с курицей, молотыми специями и овощами.'],
+            FR: ['Riz Frit Villageois Épicé', 'Riz sauté traditionnel relevé aux épices pilées, poulet et légumes.'],
+          },
+        },
+        {
+          id: 'nasgor-ikan-asin',
+          name: 'Nasi Goreng Ikan Asin',
+          category: 'Nasi Goreng',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/Nasi Goreng Ikan Asin.jpeg',
+          desc: 'Nasi goreng gurih khas dengan potongan ikan asin renyah, sayuran, dan telur orak-arik.',
+          t: {
+            EN: ['Salted Fish Fried Rice (Tends To Be Salty)', 'Savory Indonesian fried rice tossed with crispy salted fish, vegetables, and scrambled eggs.'],
+            ZH: ['咸鱼炒饭', '香酥咸鱼粒搭配蔬菜和炒蛋炒制，咸香下饭。'],
+            JA: ['塩漬け魚のナシゴレン', '旨味たっぷりの塩漬け魚と野菜、炒り卵を炒めた塩気の効いた焼き飯。'],
+            AR: ['أرز مقلي بالسمك المملح', 'أرز مقلي مع قطع السمك المملح المقرمش والخضروات والبيض المخفوق.'],
+            KO: ['염장 생선 나시고렝', '짭조름하고 바삭한 염장 생선과 야채, 계란을 함께 볶은 감칠맛 나는 볶음밥.'],
+            RU: ['Жареный рис с солёной рыбой', 'Пикантный жареный рис с хрустящей солёной рыбой, овощами и яйцом.'],
+            FR: ['Riz Frit au Poisson Salé', 'Riz sauté savoureux au poisson salé croustillant, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'nasgor-teri-medan',
+          name: 'Nasi Goreng Teri Medan',
+          category: 'Nasi Goreng',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/Nasi Goreng Teri Medan.jpeg',
+          desc: 'Nasi goreng gurih dengan taburan teri Medan renyah, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Medan Anchovy Fried Rice (Tends To Be Salty)', 'Fragrant fried rice with crispy Medan anchovies, vegetables, and scrambled eggs.'],
+            ZH: ['棉兰小银鱼炒饭', '香脆棉兰小银鱼搭配蔬菜与炒蛋炒制，鲜咸可口。'],
+            JA: ['メダン産じゃこのナシゴレン', 'カリカリに揚げたメダン産小魚と野菜、炒り卵が入った香ばしいチャーハン。'],
+            AR: ['أرز مقلي بأنشوجة ميدان', 'أرز مقلي مع أنشوجة ميدان المقرمشة والخضروات والبيض المخفوق.'],
+            KO: ['메단 멸치 나시고렝', '바삭하게 볶은 메단 잔멸치와 야채, 계란이 어우러진 고소하고 짭짤한 볶음밥.'],
+            RU: ['Жареный рис с анчоусами Медан', 'Ароматный жареный рис с хрустящими анчоусами Медан, овощами и яйцом.'],
+            FR: ['Riz Frit aux Anchois de Medan', 'Riz sauté parfumé aux petits anchois croustillants de Medan, légumes et œufs.'],
+          },
+        },
+        {
+          id: 'nasgor-sosis',
+          name: 'Nasi Goreng Sosis',
+          category: 'Nasi Goreng',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/Nasi Goreng Sosis.jpeg',
+          desc: 'Nasi goreng favorit dengan potongan sosis sapi/ayam, sayuran, dan telur orak-arik.',
+          t: {
+            EN: ['Sausage Fried Rice', 'Simple, comforting fried rice with sliced sausages, vegetables, and scrambled eggs.'],
+            ZH: ['香肠炒饭', '美味香肠切片搭配时蔬和炒蛋的经典家常炒饭。'],
+            JA: ['ソーセージ・ナシゴレン', 'スライスソーセージ、野菜、炒り卵を使った親しみやすい味わいの焼き飯。'],
+            AR: ['أرز مقلي بالنقانق', 'أرز مقلي شهي مع شرائح النقانق والخضروات والبيض المخفوق.'],
+            KO: ['소시지 나시고렝', '슬라이스 소시지와 야채, 스크램블 에그를 넣고 볶은 담백한 볶음밥.'],
+            RU: ['Жареный рис с сосисками', 'Домашний жареный рис с ломтиками сосисок, овощами и яйцом.'],
+            FR: ['Riz Frit aux Saucisses', 'Riz sauté gourmand avec rondelles de saucisses, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'nasgor-telur',
+          name: 'Nasi Goreng Telur',
+          category: 'Nasi Goreng',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/Nasi Goreng Telur.jpeg',
+          desc: 'Nasi goreng rumahan sederhana dengan ekstra telur orak-arik dan sayuran segar.',
+          t: {
+            EN: ['Egg Fried Rice', 'Classic home-style egg fried rice with fresh vegetables and fluffy scrambled eggs.'],
+            ZH: ['经典蛋炒饭', '金黄蛋花搭配新鲜蔬菜，简单纯粹的古早味炒饭。'],
+            JA: ['卵のナシゴレン', 'ふわふわの炒り卵と新鮮野菜をシンプルに炒めた定番チャーハン。'],
+            AR: ['أرز مقلي بالبيض', 'أرز مقلي منزلي بسيط مع البيض المخفوق الطازج والخضروات.'],
+            KO: ['계란 나시고렝', '신선한 야채와 부드러운 스크램블 에그로 볶아낸 담백한 기본 볶음밥.'],
+            RU: ['Жареный рис с яйцом', 'Простой домашний жареный рис со свежими овощами и яйцом.'],
+            FR: ['Riz Frit aux Œufs', 'Riz sauté maison tout simple aux œufs brouillés et légumes frais.'],
+          },
+        },
+        {
+          id: 'nasgor-kencur',
+          name: 'Nasi Goreng Kencur',
+          category: 'Nasi Goreng',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/Nasi Goreng Kencur.jpeg',
+          desc: 'Nasi goreng aromatik khas Bali dengan bumbu kencur (sune cekuh), telur, dan sayuran.',
+          t: {
+            EN: ['Aromatic Ginger Fried Rice (Sune Cekuh)', 'Balinese-style aromatic galangal/kencur fried rice with scrambled eggs and vegetables.'],
+            ZH: ['巴厘岛沙姜风味炒饭', '独特巴厘岛沙姜（Sune Cekuh）香料炒制，配鸡蛋与时蔬，香气清新。'],
+            JA: ['ケンチュール香るバリ風ナシゴレン', 'バリ伝統のハーブ（スネ・チェク）が香る、卵と野菜の風味豊かな焼き飯。'],
+            AR: ['أرز مقلي بالزنجبيل العطري', 'أرز مقلي على طريقة بالي بالزنجبيل العطري (كينكور) والبيض والخضروات.'],
+            KO: ['켄추르 허브 나시고렝', '발리 전통 향신료 켄추르(수네 체쿠)의 은은한 향과 계란, 야채가 어우러진 볶음밥.'],
+            RU: ['Жареный рис с ароматным имбирём Кенчур', 'Балийский жареный рис с ароматным корнем кенчур, яйцом и овощами.'],
+            FR: ['Riz Frit au Gingembre Aromatique (Sune Cekuh)', 'Riz sauté parfumé au kencur balinais, œufs brouillés et légumes.'],
+          },
+        },
+
+        // ==================== 2. KUWETIAU GORENG (6 ITEMS) ====================
+        {
+          id: 'kwetiau-sapi',
+          name: 'Kuwetiau Goreng Daging Sapi',
+          category: 'Kuwetiau Goreng',
+          bestSeller: true,
+          price: 30000,
+          image: 'images/Kuwetiau Goreng Daging Sapi.jpeg',
+          desc: 'Kuwetiau pipih ditumis dengan potongan daging sapi empuk, sayuran, dan telur orak-arik.',
+          t: {
+            EN: ['Beef Fried Kuwetiau', 'Wok-fried flat rice noodles with tender beef slices, vegetables, and scrambled eggs.'],
+            ZH: ['牛肉炒河粉', '嫩滑宽河粉搭配鲜嫩牛肉片、时蔬与炒蛋大火快炒。'],
+            JA: ['牛肉のクエティアオ炒め', '平打ち米麺を柔らかい牛肉、野菜、炒り卵と一緒に強火で炒めました。'],
+            AR: ['كويتياو مقلي بلحم البقر', 'نودلز أرز عريضة مقلية مع شرائح لحم البقر والخضروات والبيض المخفوق.'],
+            KO: ['소고기 퀘티아우 볶음면', '납작 쌀국수에 부드러운 소고기 슬라이스와 야채, 계란을 넣고 볶은 면 요리.'],
+            RU: ['Жареная рисовая лапша с говядиной', 'Широкая рисовая лапша вок с ломтиками говядины, овощами и яйцом.'],
+            FR: ['Kuwetiau Sauté au Bœuf', 'Nouilles de riz plates sautées au wok avec bœuf tendre, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'kwetiau-udang',
+          name: 'Kuwetiau Goreng Udang (Seafood)',
+          category: 'Kuwetiau Goreng',
+          bestSeller: false,
+          price: 30000,
+          image: 'images/Kuwetiau Goreng Udang (Seafood).jpeg',
+          desc: 'Kuwetiau goreng gurih dengan udang segar, sayuran renyah, dan telur orak-arik.',
+          t: {
+            EN: ['Shrimp (Seafood) Fried Kuwetiau', 'Stir-fried flat rice noodles with fresh shrimp, crisp vegetables, and scrambled eggs.'],
+            ZH: ['鲜虾海鲜炒河粉', '宽河粉搭配鲜甜大虾、爽脆蔬菜和炒蛋，锅气十足。'],
+            JA: ['海老シーフードのクエティアオ炒め', 'プリプリの海老と野菜、炒り卵を平打ち米麺と炒めた海鮮焼きそば。'],
+            AR: ['كويتياو مقلي بالروبيان', 'نودلز أرز عريضة مقلية مع الروبيان الطازج والخضروات والبيض المخفوق.'],
+            KO: ['새우 해물 퀘티아우 볶음면', '신선한 새우와 아삭한 야채, 계란을 함께 볶아낸 납작 쌀국수.'],
+            RU: ['Жареная рисовая лапша с креветками', 'Широкая рисовая лапша со свежими креветками, овощами и яйцом.'],
+            FR: ['Kuwetiau Sauté aux Crevettes', 'Nouilles de riz plates sautées avec crevettes fraîches, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'kwetiau-bakso-sapi',
+          name: 'Kuwetiau Goreng Bakso Sapi',
+          category: 'Kuwetiau Goreng',
+          bestSeller: false,
+          price: 30000,
+          image: 'images/Kwetiau Goreng Bakso Sapi.jpeg',
+          desc: 'Kuwetiau goreng berbumbu gurih dengan irisan bakso sapi, sayuran, dan telur orak-arik.',
+          t: {
+            EN: ['Beef Meatball Fried Kuwetiau', 'Stir-fried flat rice noodles with sliced beef meatballs, vegetables, and scrambled eggs.'],
+            ZH: ['牛肉丸炒河粉', '弹牙牛肉丸切片搭配宽河粉、蔬菜和炒蛋炒制。'],
+            JA: ['牛肉団子のクエティアオ炒め', '牛肉団子スライスと野菜、炒り卵入りのもちもち平打ち米麺炒め。'],
+            AR: ['كويتياو مقلي بكرات اللحم البقري', 'نودلز أرز عريضة مقلية مع كرات اللحم البقري والخضروات والبيض المخفوق.'],
+            KO: ['소고기 완자 퀘티아우 볶음면', '쫄깃한 소고기 완자 슬라이스와 야채, 계란이 들어간 납작 쌀국수 볶음.'],
+            RU: ['Жареная рисовая лапша с говяжьими фрикадельками', 'Рисовая лапша с говяжьими фрикадельками, овощами и яйцом.'],
+            FR: ['Kuwetiau Sauté aux Boulettes de Bœuf', 'Nouilles de riz plates sautées avec boulettes de bœuf, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'kwetiau-bakso-ayam',
+          name: 'Kuwetiau Goreng Bakso Ayam',
+          category: 'Kuwetiau Goreng',
+          bestSeller: false,
+          price: 25000,
+          image: 'images/Kwetiau Goreng Bakso Ayam.jpeg',
+          desc: 'Kuwetiau goreng dengan potongan bakso ayam, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Chicken Meatball Fried Kuwetiau', 'Stir-fried flat rice noodles with sliced chicken meatballs, vegetables, and scrambled eggs.'],
+            ZH: ['鸡肉丸炒河粉', '鲜香鸡肉丸切片搭配宽河粉、时蔬和炒蛋。'],
+            JA: ['鶏肉団子のクエティアオ炒め', '鶏肉団子スライス、野菜、炒り卵を使った平打ち米麺の焼きそば。'],
+            AR: ['كويتياو مقلي بكرات الدجاج', 'نودلز أرز عريضة مقلية مع كرات الدجاج والخضروات والبيض المخفوق.'],
+            KO: ['닭고기 완자 퀘티아우 볶음면', '담백한 닭고기 완자와 야채, 계란을 넣고 볶은 납작 쌀국수.'],
+            RU: ['Жареная рисовая лапша с куриными фрикадельками', 'Рисовая лапша с куриными фрикадельками, овощами и яйцом.'],
+            FR: ['Kuwetiau Sauté aux Boulettes de Poulet', 'Nouilles de riz plates sautées avec boulettes de poulet, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'kwetiau-ayam',
+          name: 'Kuwetiau Goreng Ayam',
+          category: 'Kuwetiau Goreng',
+          bestSeller: false,
+          price: 23000,
+          image: 'images/Kuwetiau Goreng Ayam.jpeg',
+          desc: 'Kuwetiau goreng klasik dengan potongan daging ayam, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Chicken Fried Kuwetiau', 'Classic stir-fried flat rice noodles with tender chicken, vegetables, and scrambled eggs.'],
+            ZH: ['经典鸡肉炒河粉', '传统风味鸡肉炒河粉，配爽脆蔬菜与炒蛋。'],
+            JA: ['チキンクエティアオ炒め', '鶏肉、野菜、炒り卵を炒めた定番の平打ち米麺焼きそば。'],
+            AR: ['كويتياو مقلي بالدجاج', 'نودلز أرز عريضة مقلية مع الدجاج الطري والخضروات والبيض المخفوق.'],
+            KO: ['치킨 퀘티아우 볶음면', '부드러운 닭고기와 야채, 스크램블 에그를 넣은 클래식 퀘티아우 볶음.'],
+            RU: ['Жареная рисовая лапша с курицей', 'Классическая рисовая лапша с курицей, овощами и яйцом.'],
+            FR: ['Kuwetiau Sauté au Poulet', 'Nouilles de riz plates sautées au poulet, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'kwetiau-sosis',
+          name: 'Kuwetiau Goreng Sosis',
+          category: 'Kuwetiau Goreng',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/Kuwetiau Goreng Sosis.jpeg',
+          desc: 'Kuwetiau goreng dengan irisan sosis gurih, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Sausage Fried Kuwetiau', 'Stir-fried flat rice noodles with sliced sausages, vegetables, and scrambled eggs.'],
+            ZH: ['香肠炒河粉', '香肠切片搭配滑嫩宽河粉、蔬菜和炒蛋。'],
+            JA: ['ソーセージのクエティアオ炒め', 'ソーセージ、野菜、炒り卵を平打ち米麺と炒めた一品。'],
+            AR: ['كويتياو مقلي بالنقانق', 'نودلز أرز عريضة مقلية مع شرائح النقانق والخضروات والبيض المخفوق.'],
+            KO: ['소시지 퀘티아우 볶음면', '슬라이스 소시지와 야채, 계란을 함께 볶아낸 납작 쌀국수.'],
+            RU: ['Жареная рисовая лапша с сосисками', 'Рисовая лапша с сосисками, овощами и яйцом.'],
+            FR: ['Kuwetiau Sauté aux Saucisses', 'Nouilles de riz plates sautées aux saucisses, légumes et œufs brouillés.'],
+          },
+        },
+
+        // ==================== 3. MIE GORENG (6 ITEMS) ====================
+        {
+          id: 'miegor-sapi',
+          name: 'Mie Goreng Daging Sapi',
+          category: 'Mie Goreng',
+          bestSeller: false,
+          price: 30000,
+          image: 'images/Mie Goreng Daging Sapi.jpeg',
+          desc: 'Mie kuning kenyal ditumis dengan irisan daging sapi empuk, sayuran, dan telur orak-arik.',
+          t: {
+            EN: ['Beef Fried Noodles', 'Wok-fried yellow noodles with tender beef slices, vegetables, and scrambled eggs.'],
+            ZH: ['牛肉炒面', '筋道黄面搭配嫩滑牛肉片、蔬菜和炒蛋炒制。'],
+            JA: ['牛肉のミーゴレン', 'コシのある卵麺を柔らかい牛肉、野菜、炒り卵と一緒に炒めた焼きそば。'],
+            AR: ['نودلز مقلية بلحم البقر', 'نودلز صفراء مقلية مع شرائح لحم البقر والخضروات والبيض المخفوق.'],
+            KO: ['소고기 미고렝', '쫄깃한 면발에 부드러운 소고기 슬라이스와 야채, 계란을 넣고 볶은 면.'],
+            RU: ['Жареная лапша с говядиной', 'Жареная яичная лапша с кусочками говядины, овощами и яйцом.'],
+            FR: ['Nouilles Sautées au Bœuf', 'Nouilles jaunes sautées au wok avec bœuf tendre, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'miegor-udang',
+          name: 'Mie Goreng Udang (Seafood)',
+          category: 'Mie Goreng',
+          bestSeller: false,
+          price: 30000,
+          image: 'images/Mie Goreng Udang (Seafood).jpeg',
+          desc: 'Mie goreng gurih dengan udang kupas segar, sayuran renyah, dan telur orak-arik.',
+          t: {
+            EN: ['Shrimp (Seafood) Fried Noodles', 'Stir-fried noodles tossed with fresh shrimp, crisp vegetables, and scrambled eggs.'],
+            ZH: ['鲜虾海鲜炒面', '新鲜大虾搭配爽脆蔬菜和炒蛋的经典印尼炒面。'],
+            JA: ['海老シーフードのミーゴレン', 'プリプリの海老、野菜、炒り卵が入った海鮮インドネシア焼きそば。'],
+            AR: ['نودلز مقلية بالروبيان', 'نودلز مقلية مع الروبيان الطازج والخضروات والبيض المخفوق.'],
+            KO: ['새우 해물 미고렝', '신선한 새우와 아삭한 야채, 계란을 함께 볶아낸 해물 볶음면.'],
+            RU: ['Жареная лапша с креветками', 'Жареная лапша со свежими креветками, овощами и яйцом.'],
+            FR: ['Nouilles Sautées aux Crevettes', 'Nouilles sautées avec crevettes fraîches, légumes croquants et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'miegor-bakso-sapi',
+          name: 'Mie Goreng Bakso Sapi',
+          category: 'Mie Goreng',
+          bestSeller: false,
+          price: 30000,
+          image: 'images/Mie Goreng Bakso Sapi.jpeg',
+          desc: 'Mie goreng dengan irisan bakso sapi kenyal, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Beef Meatball Fried Noodles', 'Stir-fried noodles with sliced beef meatballs, vegetables, and scrambled eggs.'],
+            ZH: ['牛肉丸炒面', '弹牙牛肉丸切片搭配筋道炒面、时蔬与炒蛋。'],
+            JA: ['牛肉団子のミーゴレン', '牛肉団子スライスと野菜、炒り卵入りの香ばしい焼きそば。'],
+            AR: ['نودلز مقلية بكرات اللحم البقري', 'نودلز مقلية مع كرات اللحم البقري والخضروات والبيض المخفوق.'],
+            KO: ['소고기 완자 미고렝', '쫄깃한 소고기 완자 슬라이스와 야채, 계란을 넣고 볶은 면 요리.'],
+            RU: ['Жареная лапша с говяжьими фрикадельками', 'Жареная лапша с говяжьими фрикадельками, овощами и яйцом.'],
+            FR: ['Nouilles Sautées aux Boulettes de Bœuf', 'Nouilles sautées avec boulettes de bœuf, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'miegor-bakso-ayam',
+          name: 'Mie Goreng Bakso Ayam',
+          category: 'Mie Goreng',
+          bestSeller: false,
+          price: 25000,
+          image: 'images/Mie Goreng Bakso Ayam.jpeg',
+          desc: 'Mie goreng berbumbu gurih dengan irisan bakso ayam, sayuran, dan telur orak-arik.',
+          t: {
+            EN: ['Chicken Meatball Fried Noodles', 'Stir-fried noodles with sliced chicken meatballs, vegetables, and scrambled eggs.'],
+            ZH: ['鸡肉丸炒面', '鲜嫩鸡肉丸切片搭配黄面、蔬菜和炒蛋炒制。'],
+            JA: ['鶏肉団子のミーゴレン', '鶏肉団子スライス、野菜、炒り卵を使ったインドネシア風焼きそば。'],
+            AR: ['نودلز مقلية بكرات الدجاج', 'نودلز مقلية مع كرات الدجاج والخضروات والبيض المخفوق.'],
+            KO: ['닭고기 완자 미고렝', '담백한 닭고기 완자 슬라이스와 야채, 계란을 함께 볶은 면.'],
+            RU: ['Жареная лапша с куриными фрикадельками', 'Жареная лапша с куриными фрикадельками, овощами и яйцом.'],
+            FR: ['Nouilles Sautées aux Boulettes de Poulet', 'Nouilles sautées avec boulettes de poulet, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'miegor-ayam',
+          name: 'Mie Goreng Ayam',
+          category: 'Mie Goreng',
+          bestSeller: true,
+          price: 23000,
+          image: 'images/Mie Goreng Ayam.jpeg',
+          desc: 'Mie goreng warung andalan dengan potongan ayam, sayuran segar, dan telur.',
+          t: {
+            EN: ['Chicken Fried Noodles', 'Classic warung-style fried noodles with tender chicken, vegetables, and eggs.'],
+            ZH: ['招牌鸡肉炒面', '经典印尼风味鸡肉炒面，配爽脆蔬菜和煎蛋。'],
+            JA: ['チキン・ミーゴレン', '鶏肉、野菜、卵を炒めたワルン定番のインドネシア焼きそば。'],
+            AR: ['نودلز مقلية بالدجاج', 'نودلز مقلية كلاسيكية مع قطع الدجاج والخضروات والبيض.'],
+            KO: ['치킨 미고렝', '부드러운 닭고기와 야채, 계란이 어우러진 시그니처 볶음면.'],
+            RU: ['Жареная лапша с курицей', 'Классическая жареная лапша с курицей, овощами и яйцом.'],
+            FR: ['Nouilles Sautées au Poulet', 'Nouilles sautées classiques avec poulet tendre, légumes et œuf.'],
+          },
+        },
+        {
+          id: 'miegor-sosis',
+          name: 'Mie Goreng Sosis',
+          category: 'Mie Goreng',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/Mie Goreng Sosis.jpeg',
+          desc: 'Mie goreng dengan potongan sosis gurih, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Sausage Fried Noodles', 'Stir-fried noodles with sliced sausages, fresh vegetables, and scrambled eggs.'],
+            ZH: ['香肠炒面', '美味香肠切片搭配筋道炒面、时蔬与炒蛋。'],
+            JA: ['ソーセージ・ミーゴレン', 'ソーセージスライス、野菜、炒り卵を使った親しみやすい焼きそば。'],
+            AR: ['نودلز مقلية بالنقانق', 'نودلز مقلية مع شرائح النقانق والخضروات والبيض المخفوق.'],
+            KO: ['소시지 미고렝', '슬라이스 소시지와 야채, 스크램블 에그를 넣고 볶은 면 요리.'],
+            RU: ['Жареная лапша с сосисками', 'Жареная лапша с сосисками, овощами и яйцом.'],
+            FR: ['Nouilles Sautées aux Saucisses', 'Nouilles sautées aux rondelles de saucisses, légumes et œufs brouillés.'],
+          },
+        },
+
+        // ==================== 4. MIE AYAM (14 ITEMS) ====================
+        {
+          id: 'mieayam-bakso-urat',
+          name: 'Mie Ayam Bakso Urat',
+          category: 'Mie Ayam',
+          bestSeller: true,
+          price: 30000,
+          image: 'images/mie ayam bakso urat.jpeg',
+          desc: 'Mie ayam dengan topping ayam berbumbu, bakso urat sapi besar, sawi hijau, dan kerupuk.',
+          t: {
+            EN: ['Chicken Noodles Beef Tendon Meatballs', 'Signature chicken noodles topped with hearty beef tendon meatballs, greens, and crispy crackers.'],
+            ZH: ['牛筋丸鸡肉面', '招牌鸡肉拌面搭配弹牙牛筋丸、青菜和香脆炸脆片。'],
+            JA: ['牛すじ肉団子入りミーアヤム', '特製鶏そばに弾力のある牛すじ肉団子、青菜、揚げワンタン皮を添えた満足の一杯。'],
+            AR: ['نودلز الدجاج مع كرات اللحم البقري', 'نودلز الدجاج المميزة مع كرات اللحم البقري والخضار والرقائق المقرمشة.'],
+            KO: ['소고기 힘줄 완자 미아얌', '닭고기 비빔면 위에 쫄깃한 소고기 힘줄 완자와 청경채, 바삭한 크래커를 올린 메뉴.'],
+            RU: ['Лапша с курицей и говяжьими фрикадельками', 'Фирменная лапша с курицей, сочными фрикадельками из говядины, зеленью и чипсами.'],
+            FR: ['Nouilles au Poulet et Boulettes de Bœuf', 'Nouilles au poulet garnies de boulettes de bœuf savoureuses, légumes verts et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-pangsit-tahu',
+          name: 'Mie Ayam Pangsit+Tahu',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 23000,
+          image: 'images/mie ayam pangsit tahu.jpeg',
+          desc: 'Mie ayam lengkap dengan pangsit lembut, tahu bakso, sayuran hijau, dan kerupuk.',
+          t: {
+            EN: ['Chicken Noodles With Wontons + Tofu', 'Chicken noodles served with delicate wontons, savory tofu, greens, and crackers.'],
+            ZH: ['云吞豆腐鸡肉面', '香浓鸡肉面搭配滑嫩云吞、鲜美豆腐、青菜和脆片。'],
+            JA: ['ワンタン＆豆腐入りミーアヤム', '鶏そばにぷりぷりワンタン、豆腐、青菜、揚げワンタン皮をトッピング。'],
+            AR: ['نودلز الدجاج مع الزلابية والتوفو', 'نودلز الدجاج مع الزلابية والتوفو والخضار والرقائق المقرمشة.'],
+            KO: ['만두 + 두부 미아얌', '닭고기 면에 부드러운 물만두와 두부, 청경채, 크래커를 곁들인 메뉴.'],
+            RU: ['Лапша с курицей, вонтонами и тофу', 'Лапша с курицей, нежными вонтонами, тофу, зеленью и хрустящими чипсами.'],
+            FR: ['Nouilles au Poulet, Raviolis et Tofu', 'Nouilles au poulet servies avec raviolis fondants, tofu, légumes verts et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-bakso-tahu',
+          name: 'Mie Ayam Bakso+Tahu',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 23000,
+          image: 'images/mie ayam bakso tahu.jpeg',
+          desc: 'Mie ayam dengan bakso gurih, tahu lembut, sayuran hijau, dan kerupuk pangsit.',
+          t: {
+            EN: ['Chicken Noodles With Meatballs + Tofu', 'Chicken noodles topped with meatballs, tender tofu, greens, and crackers.'],
+            ZH: ['肉丸豆腐鸡肉面', '鸡肉拌面搭配弹牙肉丸、嫩豆腐、青菜和香脆脆片。'],
+            JA: ['肉団子＆豆腐入りミーアヤム', '鶏そばに肉団子と豆腐、青菜、揚げ皮を合わせた食べ応えのある一杯。'],
+            AR: ['نودلز الدجاج مع كرات اللحم والتوفو', 'نودلز الدجاج مع كرات اللحم والتوفو والخضار والرقائق المقرمشة.'],
+            KO: ['완자 + 두부 미아얌', '닭고기 면에 쫄깃한 완자와 부드러운 두부, 청경채, 크래커를 더한 메뉴.'],
+            RU: ['Лапша с курицей, фрикадельками и тофу', 'Лапша с курицей, фрикадельками, тофу, зеленью и хрустящими чипсами.'],
+            FR: ['Nouilles au Poulet, Boulettes et Tofu', 'Nouilles au poulet garnies de boulettes, tofu fondant, légumes verts et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-bakso-pangsit',
+          name: 'Mie Ayam Bakso+Pangsit',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 23000,
+          image: 'images/Mie Ayam Bakso Pangsit.jpeg',
+          desc: 'Perpaduan lengkap mie ayam, bakso kenyal, pangsit, sayuran hijau, dan kerupuk.',
+          t: {
+            EN: ['Chicken Noodles With Meatballs + Dumplings', 'Chicken noodles loaded with meatballs, dumplings, greens, and crispy crackers.'],
+            ZH: ['肉丸云吞鸡肉面', '经典鸡肉面配肉丸、鲜肉云吞、青菜与香脆脆片。'],
+            JA: ['肉団子＆ワンタン入りミーアヤム', '鶏そばに肉団子とワンタンの両方を贅沢に乗せた人気メニュー。'],
+            AR: ['نودلز الدجاج مع كرات اللحم والزلابية', 'نودلز الدجاج مع كرات اللحم والزلابية والخضار والرقائق المقرمشة.'],
+            KO: ['완자 + 만두 미아얌', '닭고기 면 위에 완자와 물만두, 청경채, 크래커가 푸짐하게 올라간 메뉴.'],
+            RU: ['Лапша с курицей, фрикадельками и вонтонами', 'Лапша с курицей, фрикадельками, вонтонами, зеленью и хрустящими чипсами.'],
+            FR: ['Nouilles au Poulet, Boulettes et Raviolis', 'Nouilles au poulet garnies de boulettes, raviolis, légumes verts et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-bakso-ceker',
+          name: 'Mie Ayam Bakso+Ceker',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 23000,
+          image: 'images/Mie Ayam Bakso+Ceker.jpeg',
+          desc: 'Mie ayam dengan bakso gurih dan ceker ayam empuk berbumbu, sayuran, serta kerupuk.',
+          t: {
+            EN: ['Chicken Noodles With Meatballs + Chicken Feet', 'Chicken noodles topped with meatballs, braised tender chicken feet, greens, and crackers.'],
+            ZH: ['肉丸虎皮凤爪鸡肉面', '招牌鸡肉面搭配肉丸与软糯入味鸡爪、青菜和脆片。'],
+            JA: ['肉団子＆鶏足入りミーアヤム', '鶏そばに肉団子と柔らかく煮込んだ鶏足（モミジ）を添えた通好みの一杯。'],
+            AR: ['نودلز الدجاج مع كرات اللحم وأقدام الدجاج', 'نودلز الدجاج مع كرات اللحم وأقدام الدجاج الطرية والخضار والرقائق المقرمشة.'],
+            KO: ['완자 + 닭발 미아얌', '닭고기 면에 완자와 부드럽게 조린 닭발, 청경채, 크래커를 곁들인 메뉴.'],
+            RU: ['Лапша с курицей, фрикадельками и куриными лапками', 'Лапша с курицей, фрикадельками, тушёными куриными лапками, зеленью и чипсами.'],
+            FR: ['Nouilles au Poulet, Boulettes et Pattes de Poulet', 'Nouilles au poulet avec boulettes, pattes de poulet mijotées, légumes et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-ceker-tahu',
+          name: 'Mie Ayam Ceker+Tahu',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 23000,
+          image: 'images/MIe Ayam Ceker+Tahu.jpeg',
+          desc: 'Mie ayam dengan ceker ayam empuk, tahu, sawi hijau, dan kerupuk pangsit.',
+          t: {
+            EN: ['Chicken Noodles With Chicken Feet + Tofu', 'Chicken noodles served with tender braised chicken feet, tofu, greens, and crackers.'],
+            ZH: ['凤爪豆腐鸡肉面', '鸡肉拌面搭配软糯凤爪、嫩豆腐、青菜和香脆脆片。'],
+            JA: ['鶏足＆豆腐入りミーアヤム', '鶏そばに柔らかく煮た鶏足と豆腐、青菜、揚げ皮をトッピング。'],
+            AR: ['نودلز الدجاج مع أقدام الدجاج والتوفو', 'نودلز الدجاج مع أقدام الدجاج والتوفو والخضار والرقائق المقرمشة.'],
+            KO: ['닭발 + 두부 미아얌', '닭고기 면에 부드러운 닭발과 두부, 청경채, 크래커를 곁들인 메뉴.'],
+            RU: ['Лапша с курицей, куриными лапками и тофу', 'Лапша с курицей, тушёными куриными лапками, тофу, зеленью и чипсами.'],
+            FR: ['Nouilles au Poulet, Pattes de Poulet et Tofu', 'Nouilles au poulet avec pattes de poulet fondantes, tofu, légumes verts et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-ceker-pangsit',
+          name: 'Mie Ayam Ceker+Pangsit',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 23000,
+          image: 'images/Mie Ayam Ceker+Pangsit.jpeg',
+          desc: 'Mie ayam dengan ceker ayam empuk, pangsit lembut, sawi hijau, dan kerupuk.',
+          t: {
+            EN: ['Chicken Noodles With Chicken Feet + Dumplings', 'Chicken noodles topped with braised chicken feet, delicate dumplings, greens, and crackers.'],
+            ZH: ['凤爪云吞鸡肉面', '鸡肉拌面搭配软糯凤爪、鲜肉云吞、青菜和脆片。'],
+            JA: ['鶏足＆ワンタン入りミーアヤム', '鶏そばに柔らかく煮込んだ鶏足とぷりぷりワンタンを添えた一杯。'],
+            AR: ['نودلز الدجاج مع أقدام الدجاج والزلابية', 'نودلز الدجاج مع أقدام الدجاج والزلابية والخضار والرقائق المقرمشة.'],
+            KO: ['닭발 + 만두 미아얌', '닭고기 면에 부드러운 닭발과 물만두, 청경채, 크래커를 올린 메뉴.'],
+            RU: ['Лапша с курицей, куриными лапками и вонтонами', 'Лапша с курицей, куриными лапками, вонтонами, зеленью и чипсами.'],
+            FR: ['Nouilles au Poulet, Pattes de Poulet et Raviolis', 'Nouilles au poulet avec pattes de poulet mijotées, raviolis, légumes et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-tahu',
+          name: 'Mie Ayam Tahu',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 18000,
+          image: 'images/Mie Ayam Tahu.jpeg',
+          desc: 'Mie ayam berbumbu kecap manis gurih dengan topping tahu, sawi, dan kerupuk.',
+          t: {
+            EN: ['Chicken Noodles With Tofu', 'Classic chicken noodles served with tender tofu, mustard greens, and crackers.'],
+            ZH: ['豆腐鸡肉面', '传统鸡肉拌面配嫩滑豆腐、青菜和香脆脆片。'],
+            JA: ['豆腐入りミーアヤム', '甘辛鶏そぼろ麺に豆腐、青菜、揚げワンタン皮を添えたヘルシーな一杯。'],
+            AR: ['نودلز الدجاج مع التوفو', 'نودلز الدجاج الكلاسيكية مع التوفو والخضار والرقائق المقرمشة.'],
+            KO: ['두부 미아얌', '달콤짭짤한 닭고기 면에 부드러운 두부와 청경채, 크래커를 곁들인 메뉴.'],
+            RU: ['Лапша с курицей и тофу', 'Классическая лапша с курицей, нежным тофу, зеленью и чипсами.'],
+            FR: ['Nouilles au Poulet et Tofu', 'Nouilles classiques au poulet accompagnées de tofu fondant, légumes verts et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-pangsit',
+          name: 'Mie Ayam Pangsit',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 18000,
+          image: 'images/mie ayam pangsit.jpeg',
+          desc: 'Mie ayam dengan pangsit isi ayam lembut, sayuran hijau, dan kerupuk renyah.',
+          t: {
+            EN: ['Chicken Noodles With Dumplings', 'Signature chicken noodles topped with delicate dumplings, greens, and crispy crackers.'],
+            ZH: ['鲜肉云吞鸡肉面', '经典鸡肉拌面搭配鲜美云吞、青菜与脆片。'],
+            JA: ['ワンタン入りミーアヤム', '鶏そばにつるんとしたワンタンと青菜、揚げ皮をトッピング。'],
+            AR: ['نودلز الدجاج مع الزلابية', 'نودلز الدجاج مع الزلابية الطرية والخضار والرقائق المقرمشة.'],
+            KO: ['만두 미아얌', '닭고기 면 위에 부드러운 물만두와 청경채, 바삭한 크래커를 얹은 메뉴.'],
+            RU: ['Лапша с курицей и вонтонами', 'Лапша с курицей, нежными вонтонами, зеленью и хрустящими чипсами.'],
+            FR: ['Nouilles au Poulet et Raviolis', 'Nouilles au poulet garnies de raviolis fondants, légumes verts et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-telur',
+          name: 'Mie Ayam Telur',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 18000,
+          image: 'images/mie ayam telur.jpeg',
+          desc: 'Mie ayam gurih dilengkapi telur ayam, sawi hijau segar, dan kerupuk pangsit.',
+          t: {
+            EN: ['Chicken Noodles With Eggs', 'Savory chicken noodles topped with egg, fresh greens, and crispy crackers.'],
+            ZH: ['鸡蛋鸡肉面', '经典鸡肉拌面搭配营养鸡蛋、爽脆青菜与炸脆片。'],
+            JA: ['卵入りミーアヤム', '特製鶏そばに卵と青菜、揚げワンタン皮を添えた定番メニュー。'],
+            AR: ['نودلز الدجاج مع البيض', 'نودلز الدجاج الشهية مع البيض والخضار والرقائق المقرمشة.'],
+            KO: ['계란 미아얌', '고소한 닭고기 면에 계란과 청경채, 크래커를 곁들인 든든한 메뉴.'],
+            RU: ['Лапша с курицей и яйцом', 'Лапша с курицей, яйцом, свежей зеленью и хрустящими чипсами.'],
+            FR: ['Nouilles au Poulet et Œuf', 'Nouilles savoureuses au poulet garnies d’œuf, légumes verts et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-bakso-ayam',
+          name: 'Mie Ayam Bakso Ayam',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 18000,
+          image: 'images/mie ayam bakso ayam.jpeg',
+          desc: 'Mie ayam dengan tambahan bakso ayam gurih, sayuran hijau, dan kerupuk.',
+          t: {
+            EN: ['Chicken Noodles With Chicken Meatballs', 'Chicken noodles served with tender chicken meatballs, greens, and crackers.'],
+            ZH: ['鸡肉丸鸡肉面', '招牌鸡肉面搭配鲜嫩鸡肉丸、青菜和香脆脆片。'],
+            JA: ['鶏肉団子入りミーアヤム', '鶏そばに鶏肉団子と青菜、揚げワンタン皮を添えた一品。'],
+            AR: ['نودلز الدجاج مع كرات الدجاج', 'نودلز الدجاج مع كرات الدجاج الطرية والخضار والرقائق المقرمشة.'],
+            KO: ['닭고기 완자 미아얌', '닭고기 면 위에 담백한 닭고기 완자와 청경채, 크래커를 올린 메뉴.'],
+            RU: ['Лапша с курицей и куриными фрикадельками', 'Лапша с курицей, куриными фрикадельками, зеленью и чипсами.'],
+            FR: ['Nouilles au Poulet et Boulettes de Poulet', 'Nouilles au poulet avec boulettes de poulet, légumes verts et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-bakso-sapi',
+          name: 'Mie Ayam Bakso Sapi',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 18000,
+          image: 'images/mie ayam bakso sapi.jpeg',
+          desc: 'Mie ayam dengan tambahan bakso sapi kenyal, sawi hijau, dan kerupuk renyah.',
+          t: {
+            EN: ['Chicken Noodles With Beef Meatballs', 'Chicken noodles served with chewy beef meatballs, greens, and crackers.'],
+            ZH: ['牛肉丸鸡肉面', '招牌鸡肉面搭配弹牙牛肉丸、青菜和香脆脆片。'],
+            JA: ['牛肉団子入りミーアヤム', '鶏そばにジューシーな牛肉団子と青菜、揚げワンタン皮をトッピング。'],
+            AR: ['نودلز الدجاج مع كرات اللحم البقري', 'نودلز الدجاج مع كرات اللحم البقري والخضار والرقائق المقرمشة.'],
+            KO: ['소고기 완자 미아얌', '닭고기 면에 쫄깃한 소고기 완자와 청경채, 크래커를 곁들인 인기 메뉴.'],
+            RU: ['Лапша с курицей и говяжьими фрикадельками', 'Лапша с курицей, говяжьими фрикадельками, зеленью и чипсами.'],
+            FR: ['Nouilles au Poulet et Boulettes de Bœuf', 'Nouilles au poulet servies avec boulettes de bœuf, légumes verts et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-ceker',
+          name: 'Mie Ayam Ceker',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 18000,
+          image: 'images/mie ayam ceker.jpeg',
+          desc: 'Mie ayam dengan topping ceker ayam empuk berbumbu manis gurih, sawi, dan kerupuk.',
+          t: {
+            EN: ['Chicken Noodles With Chicken Feet', 'Chicken noodles topped with tender braised chicken feet, greens, and crispy crackers.'],
+            ZH: ['凤爪鸡肉面', '招牌鸡肉面搭配软糯入味鸡爪、青菜和香脆脆片。'],
+            JA: ['鶏足入りミーアヤム', '鶏そばに柔らかく煮込んだ鶏足（モミジ）と青菜を添えた一杯。'],
+            AR: ['نودلز الدجاج مع أقدام الدجاج', 'نودلز الدجاج مع أقدام الدجاج الطرية المتبلة والخضار والرقائق المقرمشة.'],
+            KO: ['닭발 미아얌', '닭고기 면 위에 부드럽게 조린 닭발과 청경채, 크래커를 얹은 별미 메뉴.'],
+            RU: ['Лапша с курицей и куриными лапками', 'Лапша с курицей, мягкими тушёными куриными лапками, зеленью и чипсами.'],
+            FR: ['Nouilles au Poulet et Pattes de Poulet', 'Nouilles au poulet garnies de pattes de poulet mijotées, légumes verts et crackers.'],
+          },
+        },
+        {
+          id: 'mieayam-biasa',
+          name: 'Mie Ayam Biasa',
+          category: 'Mie Ayam',
+          bestSeller: false,
+          price: 13000,
+          image: 'images/Mie Ayam Biasa.jpeg',
+          desc: 'Mie ayam original porsi pas dengan topping ayam kecap manis gurih, sawi hijau, dan kerupuk.',
+          t: {
+            EN: ['Chicken Noodles (Original)', 'Classic warung chicken noodles with savory braised chicken, greens, and crispy crackers.'],
+            ZH: ['原味招牌鸡肉面', '经典原味鸡肉拌面，配甜酱油鸡丁、爽脆青菜与炸脆片。'],
+            JA: ['ミーアヤム (オリジナル)', '甘辛鶏そぼろと青菜、揚げワンタン皮を乗せたシンプルで美味しい基本の鶏そば。'],
+            AR: ['نودلز الدجاج الأصلية', 'نودلز الدجاج الكلاسيكية مع الدجاج المتبل والخضار والرقائق المقرمشة.'],
+            KO: ['오리지널 미아얌', '달콤짭짤한 닭고기 토핑과 청경채, 크래커가 어우러진 기본 미아얌.'],
+            RU: ['Классическая лапша с курицей', 'Традиционная лапша с тушёной курицей, зеленью и хрустящими чипсами.'],
+            FR: ['Nouilles au Poulet (Classique)', 'Nouilles au poulet traditionnelles avec poulet braisé, légumes verts et crackers.'],
+          },
+        },
+
+        // ==================== 5. BAKSO (6 ITEMS) ====================
+        {
+          id: 'bakso-urat-tetelan',
+          name: 'Bakso Urat+Tetelan',
+          category: 'Bakso',
+          bestSeller: true,
+          price: 25000,
+          image: 'images/bakso urat tetelan.jpeg',
+          desc: 'Bakso urat sapi kenyal ditambah potongan tetelan sapi empuk, bihun, sayuran, bawang goreng, dan kerupuk.',
+          t: {
+            EN: ['Beef Tendon Meatballs With Beef Trimmings', 'Chewy beef tendon meatballs with tender beef trimmings, vermicelli, greens, fried shallots, and crackers.'],
+            ZH: ['牛筋丸配牛腩碎汤', '弹牙牛筋丸搭配软烂牛腩碎、粉丝、青菜、炸红葱酥和脆片。'],
+            JA: ['牛すじバクソ＆牛スジ肉入り', '弾力ある牛すじ肉団子に柔らかい牛すじ肉、ビーフン、野菜、揚げエシャロットを添えた濃厚スープ。'],
+            AR: ['كرات اللحم البقري مع قطع اللحم الطرية', 'كرات لحم بقري مع قطع لحم طرية وشعيرية وخضار وبصل مقلي ورقائق مقرمشة.'],
+            KO: ['소고기 힘줄 박소 + 스지 고기', '쫄깃한 소고기 힘줄 완자와 부드러운 소고기 스지, 쌀국수, 야채가 어우러진 진한 국물 요리.'],
+            RU: ['Фрикадельки из говядины с говяжьей обрезью', 'Сочные фрикадельки из говядины с нежным мясом, фунчозой, зеленью, жареным луком и чипсами.'],
+            FR: ['Boulettes de Bœuf et Effiloché de Bœuf', 'Boulettes de bœuf savoureuses avec morceaux de bœuf fondants, vermicelles, légumes et échalotes frites.'],
+          },
+        },
+        {
+          id: 'bakso-sapi-tetelan',
+          name: 'Bakso Sapi+Tetelan',
+          category: 'Bakso',
+          bestSeller: false,
+          price: 25000,
+          image: 'images/bakso sapi tetelan.jpeg',
+          desc: 'Bakso daging sapi halus dengan tambahan tetelan sapi gurih, bihun, sayuran, bawang goreng, dan kerupuk.',
+          t: {
+            EN: ['Beef Meatballs With Beef Trimmings', 'Smooth beef meatballs served with tender beef trimmings, vermicelli, greens, fried shallots, and crackers.'],
+            ZH: ['手打牛肉丸配牛腩碎汤', '细腻牛肉丸搭配软烂牛腩碎、粉丝、青菜、炸红葱酥和脆片。'],
+            JA: ['牛肉団子バクソ＆牛スジ肉入り', '滑らかな牛肉団子と柔らかい牛すじ肉が入ったコク深い牛骨スープ。'],
+            AR: ['كرات لحم بقري ناعمة مع قطع اللحم', 'كرات لحم بقري مع قطع لحم طرية وشعيرية وخضار وبصل مقلي ورقائق مقرمشة.'],
+            KO: ['소고기 박소 + 스지 고기', '부드러운 소고기 완자와 고소한 소고기 스지, 쌀국수, 야채가 담긴 뜨끈한 국물 요리.'],
+            RU: ['Говяжьи фрикадельки с говяжьей обрезью', 'Нежные говяжьи фрикадельки с мясом, фунчозой, зеленью, жареным луком и чипсами.'],
+            FR: ['Boulettes de Bœuf Fines et Morceaux de Bœuf', 'Boulettes de bœuf fondantes avec morceaux de bœuf, vermicelles, légumes et échalotes frites.'],
+          },
+        },
+        {
+          id: 'bakso-urat',
+          name: 'Bakso Urat',
+          category: 'Bakso',
+          bestSeller: false,
+          price: 18000,
+          image: 'images/bakso urat.jpeg',
+          desc: 'Bakso urat sapi berdaging dalam kuah kaldu hangat bersama bihun, sayuran, bawang goreng, dan kerupuk.',
+          t: {
+            EN: ['Beef Tendon Meatballs', 'Hearty beef tendon meatballs in warm broth with vermicelli, vegetables, fried shallots, and crackers.'],
+            ZH: ['招牌手打牛筋丸汤', '劲道弹牙牛筋丸配鲜美高汤、粉丝、青菜、炸红葱酥和脆片。'],
+            JA: ['牛すじバクソ (肉団子スープ)', '歯ごたえのある牛すじ肉団子を、ビーフンと野菜入りの特製牛スープで。'],
+            AR: ['كرات اللحم البقري (باكسو أورات)', 'كرات لحم بقري شهية في مرق دافئ مع الشعيرية والخضار والبصل المقلي والرقائق.'],
+            KO: ['소고기 힘줄 박소', '탱글탱글한 소고기 힘줄 완자와 쌀국수, 야채가 진한 육수에 담긴 메뉴.'],
+            RU: ['Фрикадельки с говяжьими жилками', 'Сочные говяжьи фрикадельки в горячем бульоне с фунчозой, зеленью и чипсами.'],
+            FR: ['Boulettes de Bœuf (Bakso Urat)', 'Boulettes de bœuf savoureuses dans un bouillon chaud avec vermicelles, légumes et échalotes frites.'],
+          },
+        },
+        {
+          id: 'bakso-sapi',
+          name: 'Bakso Sapi',
+          category: 'Bakso',
+          bestSeller: false,
+          price: 15000,
+          image: 'images/bakso sapi.jpeg',
+          desc: 'Bakso daging sapi klasik dalam kuah kaldu bening gurih bersama bihun, sayuran, bawang goreng, dan kerupuk.',
+          t: {
+            EN: ['Beef Meatballs', 'Classic beef meatballs in savory broth with vermicelli, greens, fried shallots, and crackers.'],
+            ZH: ['经典牛肉丸汤', '传统手打牛肉丸配清甜牛骨汤、粉丝、青菜、炸红葱酥和脆片。'],
+            JA: ['牛肉団子バクソ', '定番の牛肉団子をビーフン、野菜、揚げエシャロット入りの澄んだスープで。'],
+            AR: ['كرات اللحم البقري الكلاسيكية', 'كرات لحم بقري في مرق لذيذ مع الشعيرية والخضار والبصل المقلي والرقائق.'],
+            KO: ['소고기 박소', '담백하고 부드러운 소고기 완자와 쌀국수, 야채가 어우러진 기본 박소.'],
+            RU: ['Классические говяжьи фрикадельки', 'Говяжьи фрикадельки в ароматном бульоне с фунчозой, зеленью и чипсами.'],
+            FR: ['Boulettes de Bœuf Classiques', 'Boulettes de bœuf dans un bouillon savoureux avec vermicelles, légumes et échalotes frites.'],
+          },
+        },
+        {
+          id: 'bakso-ayam',
+          name: 'Bakso Ayam',
+          category: 'Bakso',
+          bestSeller: false,
+          price: 23000,
+          image: 'images/bakso ayam.jpeg',
+          desc: 'Bakso daging ayam lembut dalam kuah kaldu gurih bersama bihun, sayuran, bawang goreng, dan kerupuk.',
+          t: {
+            EN: ['Chicken Meatballs', 'Tender chicken meatballs in comforting broth with vermicelli, greens, fried shallots, and crackers.'],
+            ZH: ['手打鸡肉丸汤', '鲜嫩鸡肉丸配醇香高汤、粉丝、青菜、炸红葱酥和脆片。'],
+            JA: ['鶏肉団子バクソ', '柔らかい鶏肉団子をビーフンと野菜入りの優しいスープで味わう一杯。'],
+            AR: ['كرات الدجاج (باكسو أيام)', 'كرات دجاج طرية في مرق دافئ مع الشعيرية والخضار والبصل المقلي والرقائق.'],
+            KO: ['닭고기 박소', '부드러운 닭고기 완자와 쌀국수, 야채를 담백한 육수에 끓여낸 메뉴.'],
+            RU: ['Куриные фрикадельки', 'Нежные куриные фрикадельки в ароматном бульоне с фунчозой, зеленью и чипсами.'],
+            FR: ['Boulettes de Poulet (Bakso Ayam)', 'Boulettes de poulet tendres dans un bouillon réconfortant avec vermicelles et légumes.'],
+          },
+        },
+        {
+          id: 'bakso-spesial',
+          name: 'Bakso Spesial',
+          category: 'Bakso',
+          bestSeller: false,
+          price: 25000,
+          image: 'images/bakso spesial.jpeg',
+          desc: 'Porsi komplit bakso pilihan dalam kuah kaldu spesial dengan bihun, sayuran, bawang goreng, dan kerupuk.',
+          t: {
+            EN: ['Special Meatballs', 'Generous special meatball bowl with vermicelli, vegetables, fried shallots, and crispy crackers.'],
+            ZH: ['招牌全家福肉丸汤', '丰盛特选肉丸搭配粉丝、时蔬、炸红葱酥和香脆脆片。'],
+            JA: ['特製スペシャル・バクソ', '自慢の肉団子をたっぷり盛り付けた、ビーフンと野菜入りの豪華バクソ。'],
+            AR: ['باكسو خاص (كرات لحم مميزة)', 'وعاء غني بكرات اللحم الخاصة مع الشعيرية والخضار والبصل المقلي والرقائق.'],
+            KO: ['스페셜 모듬 박소', '푸짐한 특제 완자와 쌀국수, 야채, 튀긴 샬롯이 가득 담긴 시그니처 박소.'],
+            RU: ['Фирменный суп с фрикадельками', 'Большая порция особых фрикаделек с фунчозой, зеленью, жареным луком и чипсами.'],
+            FR: ['Boulettes Spéciales (Bakso Spesial)', 'Bol généreux de boulettes spéciales avec vermicelles, légumes, échalotes frites et crackers.'],
+          },
+        },
+
+        // ==================== 6. CAPCAY (6 ITEMS) ====================
+        {
+          id: 'capcay-sapi',
+          name: 'Capcay Goreng Daging Sapi',
+          category: 'Capcay',
+          bestSeller: false,
+          price: 30000,
+          image: 'images/Capcay Goreng Daging Sapi.jpeg',
+          desc: 'Tumisan aneka sayuran segar pilihan dengan irisan daging sapi empuk berbumbu gurih.',
+          t: {
+            EN: ['Beef Capcay Fried', 'Assorted crisp garden vegetables stir-fried with tender sliced beef.'],
+            ZH: ['牛肉炒杂菜', '多种新鲜时蔬搭配鲜嫩牛肉片大火快炒。'],
+            JA: ['牛肉のチャプチャイ炒め', '彩り豊かな新鮮野菜と柔らかい牛肉を炒めた中華風野菜炒め。'],
+            AR: ['كابكاي مقلي بلحم البقر', 'تشكيلة خضروات طازجة مقلية مع شرائح لحم البقر الطرية.'],
+            KO: ['소고기 찹차이 볶음', '신선한 모듬 야채와 부드러운 소고기 슬라이스를 함께 볶아낸 요리.'],
+            RU: ['Жареный капчай с говядиной', 'Ассорти свежих хрустящих овощей, обжаренных с ломтиками говядины.'],
+            FR: ['Capcay Sauté au Bœuf', 'Assortiment de légumes frais sautés au wok avec lamelles de bœuf tendre.'],
+          },
+        },
+        {
+          id: 'capcay-udang',
+          name: 'Capcay Goreng Udang (Seafood)',
+          category: 'Capcay',
+          bestSeller: false,
+          price: 30000,
+          image: 'images/capcay udang.jpeg',
+          desc: 'Aneka sayuran segar ditumis api besar bersama udang segar manis dan gurih.',
+          t: {
+            EN: ['Shrimp (Seafood) Capcay Fried', 'Mixed fresh vegetables stir-fried with sweet, juicy shrimp.'],
+            ZH: ['鲜虾海鲜炒杂菜', '多种爽脆时蔬搭配新鲜大虾快炒，鲜美清甜。'],
+            JA: ['海老シーフードのチャプチャイ炒め', 'プリプリの海老とたっぷり新鮮野菜を強火で炒めた一皿。'],
+            AR: ['كابكاي مقلي بالروبيان', 'خضروات طازجة متنوعة مقلية مع الروبيان الطازج.'],
+            KO: ['새우 해물 찹차이 볶음', '신선한 새우와 다채로운 모듬 야채를 센 불에 볶아낸 요리.'],
+            RU: ['Жареный капчай с креветками', 'Свежие овощи, обжаренные на сильном огне со сладкими креветками.'],
+            FR: ['Capcay Sauté aux Crevettes', 'Légumes frais variés sautés au wok avec crevettes fraîches.'],
+          },
+        },
+        {
+          id: 'capcay-bakso-sapi',
+          name: 'Capcay Goreng Bakso Sapi',
+          category: 'Capcay',
+          bestSeller: false,
+          price: 30000,
+          image: 'images/Capcay Goreng Bakso Sapi.jpeg',
+          desc: 'Tumisan sayuran segar renyah dengan potongan bakso sapi kenyal.',
+          t: {
+            EN: ['Beef Meatballs Capcay Fried', 'Crisp mixed vegetables stir-fried with sliced beef meatballs.'],
+            ZH: ['牛肉丸炒杂菜', '新鲜杂菜搭配弹牙牛肉丸切片大火炒制。'],
+            JA: ['牛肉団子のチャプチャイ炒め', 'シャキシャキ野菜と牛肉団子スライスを炒めた栄養満点の一皿。'],
+            AR: ['كابكاي مقلي بكرات اللحم البقري', 'خضروات طازجة مقلية مع شرائح كرات اللحم البقري.'],
+            KO: ['소고기 완자 찹차이 볶음', '아삭한 모듬 야채와 쫄깃한 소고기 완자 슬라이스를 볶아낸 메뉴.'],
+            RU: ['Жареный капчай с говяжьими фрикадельками', 'Свежие овощи, обжаренные с ломтиками говяжьих фрикаделек.'],
+            FR: ['Capcay Sauté aux Boulettes de Bœuf', 'Légumes croquants sautés avec tranches de boulettes de bœuf.'],
+          },
+        },
+        {
+          id: 'capcay-bakso-ayam',
+          name: 'Capcay Goreng Bakso Ayam',
+          category: 'Capcay',
+          bestSeller: false,
+          price: 25000,
+          image: 'images/Capcay Goreng Bakso Ayam.jpeg',
+          desc: 'Tumisan aneka sayuran segar dengan irisan bakso ayam gurih.',
+          t: {
+            EN: ['Chicken Meatballs Capcay Fried', 'Assorted garden vegetables stir-fried with sliced chicken meatballs.'],
+            ZH: ['鸡肉丸炒杂菜', '多种时令鲜蔬搭配鲜嫩鸡肉丸切片炒制。'],
+            JA: ['鶏肉団子のチャプチャイ炒め', '新鮮野菜と鶏肉団子スライスを炒めたヘルシーな一品。'],
+            AR: ['كابكاي مقلي بكرات الدجاج', 'تشكيلة خضروات طازجة مقلية مع شرائح كرات الدجاج.'],
+            KO: ['닭고기 완자 찹차이 볶음', '신선한 모듬 야채와 담백한 닭고기 완자를 함께 볶은 요리.'],
+            RU: ['Жареный капчай с куриными фрикадельками', 'Овощное ассорти, обжаренное с куриными фрикадельками.'],
+            FR: ['Capcay Sauté aux Boulettes de Poulet', 'Légumes variés sautés au wok avec boulettes de poulet.'],
+          },
+        },
+        {
+          id: 'capcay-ayam',
+          name: 'Capcay Goreng Ayam',
+          category: 'Capcay',
+          bestSeller: true,
+          price: 23000,
+          image: 'images/Capcay Goreng  Ayam.jpeg',
+          desc: 'Tumisan sayuran segar (wortel, sawi, kembang kol) dengan potongan daging ayam.',
+          t: {
+            EN: ['Chicken Capcay Fried', 'Crisp mixed vegetables stir-fried with tender chicken pieces.'],
+            ZH: ['鸡肉炒杂菜', '胡萝卜、菜心、菜花等新鲜蔬菜搭配嫩鸡肉快炒。'],
+            JA: ['チキンのチャプチャイ炒め', '鶏肉とたっぷり新鮮野菜を香ばしく炒めた人気のおかず。'],
+            AR: ['كابكاي مقلي بالدجاج', 'خضروات طازجة متنوعة مقلية مع قطع الدجاج الطرية.'],
+            KO: ['치킨 찹차이 볶음', '당근, 청경채, 콜리플라워 등 신선한 야채와 부드러운 닭고기를 볶아낸 메뉴.'],
+            RU: ['Жареный капчай с курицей', 'Свежие хрустящие овощи, обжаренные с кусочками курицы.'],
+            FR: ['Capcay Sauté au Poulet', 'Légumes frais croquants sautés au wok avec morceaux de poulet.'],
+          },
+        },
+        {
+          id: 'capcay-sosis',
+          name: 'Capcay Goreng Sosis',
+          category: 'Capcay',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/Capcay Goreng  Sosis.jpeg',
+          desc: 'Tumisan sayuran segar dengan irisan sosis gurih.',
+          t: {
+            EN: ['Sausage Capcay Fried', 'Fresh mixed vegetables stir-fried with sliced sausages.'],
+            ZH: ['香肠炒杂菜', '多种爽脆蔬菜搭配美味香肠切片炒制。'],
+            JA: ['ソーセージのチャプチャイ炒め', '新鮮野菜とスライスソーセージを炒めた家庭的な一品。'],
+            AR: ['كابكاي مقلي بالنقانق', 'خضروات طازجة متنوعة مقلية مع شرائح النقانق.'],
+            KO: ['소시지 찹차이 볶음', '신선한 모듬 야채와 슬라이스 소시지를 함께 볶아낸 요리.'],
+            RU: ['Жареный капчай с сосисками', 'Свежие овощи, обжаренные с ломтиками сосисок.'],
+            FR: ['Capcay Sauté aux Saucisses', 'Légumes frais variés sautés aux rondelles de saucisses.'],
+          },
+        },
+
+        // ==================== 7. LALAPAN PAKET (5 ITEMS) ====================
+        {
+          id: 'paket-ayam-goreng',
+          name: 'Paket Ayam Goreng',
+          category: 'Lalapan Paket',
+          bestSeller: true,
+          price: 23000,
+          image: 'images/paket ayam goreng.jpeg',
+          desc: 'Nasi putih hangat, ayam goreng bumbu kuning renyah, lalapan sayur segar, dan sambal pedas.',
+          t: {
+            EN: ['Fried Chicken Meal (Paket Ayam Goreng)', 'Steamed white rice served with crispy Indonesian fried chicken, fresh raw vegetables, and spicy sambal.'],
+            ZH: ['印尼炸鸡鲜蔬套餐（含米饭）', '香脆姜黄炸鸡配白米饭、爽口生菜（Lalapan）和秘制辣酱。'],
+            JA: ['フライドチキン定食 (ごはん付き)', 'スパイス香るカリカリ揚げ鶏に白ごはん、新鮮生野菜、特製サンバルが付いた定番定食。'],
+            AR: ['وجبة دجاج مقلي كاملة مع الأرز', 'أرز أبيض دافئ مع دجاج مقلي مقرمش وخضروات طازجة وصلصة سامبال حارة.'],
+            KO: ['후라이드 치킨 정식 (공기밥 포함)', '바삭한 인도네시아식 프라이드 치킨과 흰 쌀밥, 신선한 생야채, 매콤한 삼발 소스 세트.'],
+            RU: ['Сет с жареной курицей и рисом', 'Тёплый белый рис, хрустящая жареная курица, свежие овощи лалапан и острый самбал.'],
+            FR: ['Formule Poulet Frit (avec Riz)', 'Riz blanc chaud, poulet frit croustillant aux épices, crudités fraîches et sambal pimenté.'],
+          },
+        },
+        {
+          id: 'paket-kulit-ayam',
+          name: 'Paket Kulit Ayam',
+          category: 'Lalapan Paket',
+          bestSeller: true,
+          price: 23000,
+          image: 'images/paket kulit ayam.jpeg',
+          desc: 'Nasi putih hangat, kulit ayam goreng krispi gurih, lalapan segar, dan sambal terasi/bawang.',
+          t: {
+            EN: ['Chicken Skin Meal (Paket Kulit Ayam)', 'Steamed white rice served with ultra-crispy seasoned chicken skin, fresh vegetables, and chili sambal.'],
+            ZH: ['香脆炸鸡皮套餐（含米饭）', '金黄酥脆炸鸡皮配白米饭、爽口鲜蔬和秘制辣椒酱。'],
+            JA: ['パリパリ鶏皮定食 (ごはん付き)', 'カリッと揚げた香ばしい鶏皮に白ごはん、新鮮野菜、サンバルが付いた人気セット。'],
+            AR: ['وجبة جلد الدجاج المقرمش مع الأرز', 'أرز أبيض مع جلد دجاج مقلي مقرمش وخضروات طازجة وصلصة الفلفل الحار.'],
+            KO: ['바삭한 닭껍질 튀김 정식 (공기밥 포함)', '고소하고 바삭하게 튀긴 닭껍질과 흰 쌀밥, 신선한 야채, 매콤한 삼발 소스 세트.'],
+            RU: ['Сет с хрустящей куриной кожей и рисом', 'Белый рис, хрустящая пряная куриная кожа, свежие овощи и острый самбал.'],
+            FR: ['Formule Peau de Poulet Croustillante (avec Riz)', 'Riz blanc chaud, peau de poulet frite ultra-croustillante, crudités et sambal pimenté.'],
+          },
+        },
+        {
+          id: 'paket-3t',
+          name: 'Paket 3T (Tahu, Tempe, Telur)',
+          category: 'Lalapan Paket',
+          bestSeller: false,
+          price: 23000,
+          image: 'images/paket 3t.jpeg',
+          desc: 'Nasi putih hangat, tahu goreng, tempe goreng, telur dadar, lalapan segar, dan sambal pedas.',
+          t: {
+            EN: ['3T (Tofu, Tempeh, Egg) Meal', 'Steamed white rice with fried tofu, fried tempeh, savory omelet, fresh vegetables, and chili sambal.'],
+            ZH: ['3T 豆腐天贝煎蛋套餐（含米饭）', '香煎豆腐、印尼天贝、香葱蛋饼配白米饭、鲜蔬和秘制辣酱。'],
+            JA: ['3T定食 (豆腐・テンペ・卵焼き)', '揚げ豆腐、テンペ、卵焼きに白ごはん、生野菜、サンバルが付いた満足の家庭料理セット。'],
+            AR: ['وجبة 3T (توفو، تمبيه، بيض) مع الأرز', 'أرز أبيض مع التوفو المقلي والتمبيه والأومليت والخضروات الطازجة وصلصة السامبال.'],
+            KO: ['3T 정식 (두부 + 템페 + 계란부침)', '노릇하게 구운 두부, 템페, 계란 부침과 흰 쌀밥, 생야채, 삼발 소스가 함께 나오는 정식.'],
+            RU: ['Сет 3Т (Тофу, Темпе, Омлет с рисом)', 'Белый рис, жареный тофу, темпе, омлет, свежие овощи и острый самбал.'],
+            FR: ['Formule 3T (Tofu, Tempeh, Omelette et Riz)', 'Riz blanc chaud avec tofu frit, tempeh frit, omelette savoureuse, crudités et sambal.'],
+          },
+        },
+        {
+          id: 'ayam-goreng-satuan',
+          name: 'Ayam Goreng',
+          category: 'Lalapan Paket',
+          bestSeller: false,
+          price: 17000,
+          image: 'images/ayam goreng.jpeg',
+          desc: 'Potongan ayam goreng bumbu rempah gurih lengkap dengan lalapan sayur dan sambal.',
+          t: {
+            EN: ['Fried Chicken (A La Carte)', 'Crispy Indonesian spiced fried chicken served with fresh vegetables and chili sambal.'],
+            ZH: ['印尼风味炸鸡（单点）', '香料腌制外酥里嫩炸鸡，配爽口鲜蔬和秘制辣酱。'],
+            JA: ['フライドチキン (単品)', 'スパイスで下味をつけてカリッと揚げた鶏肉。生野菜とサンバル添え。'],
+            AR: ['دجاج مقلي (بدون أرز)', 'دجاج مقلي مقرمش بالتوابل مع الخضروات الطازجة وصلصة الفلفل الحار.'],
+            KO: ['후라이드 치킨 (단품)', '인도네시아 향신료로 튀겨낸 바삭한 치킨과 생야채, 삼발 소스.'],
+            RU: ['Жареная курица (без риса)', 'Хрустящая жареная курица со специями, свежими овощами и самбалом.'],
+            FR: ['Poulet Frit (À la carte)', 'Poulet frit croustillant aux épices servi avec crudités fraîches et sambal.'],
+          },
+        },
+        {
+          id: 'kulit-ayam-satuan',
+          name: 'Kulit Ayam',
+          category: 'Lalapan Paket',
+          bestSeller: false,
+          price: 17000,
+          image: 'images/kulit ayam.jpeg',
+          desc: 'Kulit ayam goreng renyah gurih lengkap dengan lalapan segar dan sambal.',
+          t: {
+            EN: ['Chicken Skin (A La Carte)', 'Crispy fried seasoned chicken skin served with fresh vegetables and chili sambal.'],
+            ZH: ['香脆炸鸡皮（单点）', '炸至金黄酥脆的香料鸡皮，配爽口鲜蔬和秘制辣酱。'],
+            JA: ['パリパリ鶏皮 (単品)', '香ばしくカリカリに揚げた鶏皮。生野菜とサンバル添え。'],
+            AR: ['جلد دجاج مقرمش (بدون أرز)', 'جلد دجاج مقلي مقرمش مع الخضروات الطازجة وصلصة الفلفل الحار.'],
+            KO: ['바삭한 닭껍질 튀김 (단품)', '고소하고 바삭하게 튀긴 닭껍질과 생야채, 삼발 소스.'],
+            RU: ['Хрустящая куриная кожа (без риса)', 'Хрустящая жареная куриная кожа со свежими овощами и самбалом.'],
+            FR: ['Peau de Poulet Croustillante (À la carte)', 'Peau de poulet frite croustillante servie avec crudités et sambal pimenté.'],
+          },
+        },
+
+        // ==================== 8. BIHUN (6 ITEMS) ====================
+        {
+          id: 'bihun-sapi',
+          name: 'Bihun Daging Sapi',
+          category: 'Bihun',
+          bestSeller: false,
+          price: 30000,
+          image: 'images/bihun daging sapi.jpeg',
+          desc: 'Bihun goreng lembut ditumis dengan irisan daging sapi empuk, sayuran, dan telur orak-arik.',
+          t: {
+            EN: ['Rice Noodles With Beef', 'Stir-fried thin rice vermicelli with tender beef slices, vegetables, and scrambled eggs.'],
+            ZH: ['牛肉炒米粉', '爽滑细米粉搭配鲜嫩牛肉片、时蔬和炒蛋大火炒制。'],
+            JA: ['牛肉の焼きビーフン', '細麺ビーフンを柔らかい牛肉、野菜、炒り卵と一緒に炒めた一皿。'],
+            AR: ['شعيرية الأرز المقلية بلحم البقر', 'شعيرية أرز مقلية مع شرائح لحم البقر والخضروات والبيض المخفوق.'],
+            KO: ['소고기 비훈 볶음면', '부드러운 얇은 쌀국수에 소고기 슬라이스와 야채, 계란을 넣고 볶은 요리.'],
+            RU: ['Жареная рисовая вермишель с говядиной', 'Тонкая рисовая вермишель с ломтиками говядины, овощами и яйцом.'],
+            FR: ['Vermicelles de Riz Sautés au Bœuf', 'Fins vermicelles de riz sautés avec bœuf tendre, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'bihun-bakso-sapi',
+          name: 'Bihun Bakso Sapi',
+          category: 'Bihun',
+          bestSeller: false,
+          price: 30000,
+          image: 'images/Bihun Bakso Sapi.jpeg',
+          desc: 'Bihun goreng berbumbu gurih dengan irisan bakso sapi, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Rice Noodles With Beef Meatballs', 'Stir-fried rice vermicelli with sliced beef meatballs, vegetables, and scrambled eggs.'],
+            ZH: ['牛肉丸炒米粉', '弹牙牛肉丸切片搭配爽滑米粉、蔬菜和炒蛋炒制。'],
+            JA: ['牛肉団子の焼きビーフン', '牛肉団子スライスと野菜、炒り卵入りの香ばしい焼きビーフン。'],
+            AR: ['شعيرية الأرز بكرات اللحم البقري', 'شعيرية أرز مقلية مع كرات اللحم البقري والخضروات والبيض المخفوق.'],
+            KO: ['소고기 완자 비훈 볶음면', '쫄깃한 소고기 완자 슬라이스와 야채, 계란이 들어간 볶음 쌀국수.'],
+            RU: ['Жареная рисовая вермишель с говяжьими фрикадельками', 'Рисовая вермишель с говяжьими фрикадельками, овощами и яйцом.'],
+            FR: ['Vermicelles de Riz aux Boulettes de Bœuf', 'Vermicelles de riz sautés avec boulettes de bœuf, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'bihun-udang',
+          name: 'Bihun Udang (Seafood)',
+          category: 'Bihun',
+          bestSeller: false,
+          price: 30000,
+          image: 'images/Bihun Udang (Seafood).jpeg',
+          desc: 'Bihun goreng gurih dengan udang segar, sayuran renyah, dan telur orak-arik.',
+          t: {
+            EN: ['Rice Noodles With Shrimp (Seafood)', 'Stir-fried rice vermicelli with fresh shrimp, vegetables, and scrambled eggs.'],
+            ZH: ['鲜虾海鲜炒米粉', '新鲜大虾搭配爽滑细米粉、时蔬和炒蛋快炒。'],
+            JA: ['海老シーフードの焼きビーフン', 'プリプリの海老と野菜、炒り卵をビーフンと炒めた海鮮メニュー。'],
+            AR: ['شعيرية الأرز بالروبيان', 'شعيرية أرز مقلية مع الروبيان الطازج والخضروات والبيض المخفوق.'],
+            KO: ['새우 해물 비훈 볶음면', '신선한 새우와 아삭한 야채, 계란을 함께 볶아낸 쌀국수 볶음.'],
+            RU: ['Жареная рисовая вермишель с креветками', 'Рисовая вермишель со свежими креветками, овощами и яйцом.'],
+            FR: ['Vermicelles de Riz aux Crevettes', 'Vermicelles de riz sautés aux crevettes fraîches, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'bihun-bakso-ayam',
+          name: 'Bihun Bakso Ayam',
+          category: 'Bihun',
+          bestSeller: false,
+          price: 25000,
+          image: 'images/bihun bakso ayam.jpeg',
+          desc: 'Bihun goreng dengan potongan bakso ayam, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Rice Noodles With Chicken Meatballs', 'Stir-fried rice vermicelli with sliced chicken meatballs, vegetables, and scrambled eggs.'],
+            ZH: ['鸡肉丸炒米粉', '鲜香鸡肉丸切片搭配细米粉、蔬菜和炒蛋。'],
+            JA: ['鶏肉団子の焼きビーフン', '鶏肉団子スライス、野菜、炒り卵を使った焼きビーフン。'],
+            AR: ['شعيرية الأرز بكرات الدجاج', 'شعيرية أرز مقلية مع كرات الدجاج والخضروات والبيض المخفوق.'],
+            KO: ['닭고기 완자 비훈 볶음면', '담백한 닭고기 완자와 야채, 계란을 넣고 볶은 얇은 쌀국수.'],
+            RU: ['Жареная рисовая вермишель с куриными фрикадельками', 'Рисовая вермишель с куриными фрикадельками, овощами и яйцом.'],
+            FR: ['Vermicelles de Riz aux Boulettes de Poulet', 'Vermicelles de riz sautés avec boulettes de poulet, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'bihun-sosis',
+          name: 'Bihun Sosis',
+          category: 'Bihun',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/bihun sosis.jpeg',
+          desc: 'Bihun goreng dengan potongan sosis gurih, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Rice Noodles With Sausage', 'Stir-fried rice vermicelli with sliced sausages, vegetables, and scrambled eggs.'],
+            ZH: ['香肠炒米粉', '美味香肠切片搭配爽滑米粉、时蔬和炒蛋。'],
+            JA: ['ソーセージの焼きビーフン', 'スライスソーセージ、野菜、炒り卵入りの家庭的な焼きビーフン。'],
+            AR: ['شعيرية الأرز بالنقانق', 'شعيرية أرز مقلية مع شرائح النقانق والخضروات والبيض المخفوق.'],
+            KO: ['소시지 비훈 볶음면', '슬라이스 소시지와 야채, 계란을 함께 볶아낸 쌀국수 요리.'],
+            RU: ['Жареная рисовая вермишель с сосисками', 'Рисовая вермишель с сосисками, овощами и яйцом.'],
+            FR: ['Vermicelles de Riz aux Saucisses', 'Vermicelles de riz sautés aux saucisses, légumes et œufs brouillés.'],
+          },
+        },
+        {
+          id: 'bihun-ayam',
+          name: 'Bihun Ayam',
+          category: 'Bihun',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/Bihun Ayam.jpeg',
+          desc: 'Bihun goreng klasik dengan suwiran ayam, sayuran segar, dan telur orak-arik.',
+          t: {
+            EN: ['Rice Noodles With Chicken', 'Classic stir-fried rice vermicelli with tender chicken, vegetables, and scrambled eggs.'],
+            ZH: ['经典鸡肉炒米粉', '传统风味鸡肉炒米粉，配爽脆蔬菜和炒蛋。'],
+            JA: ['チキンの焼きビーフン', '鶏肉、野菜、炒り卵を炒めた定番の焼きビーフン。'],
+            AR: ['شعيرية الأرز بالدجاج', 'شعيرية أرز مقلية مع قطع الدجاج والخضروات والبيض المخفوق.'],
+            KO: ['치킨 비훈 볶음면', '부드러운 닭고기와 야채, 스크램블 에그가 어우러진 클래식 볶음 쌀국수.'],
+            RU: ['Жареная рисовая вермишель с курицей', 'Классическая рисовая вермишель с курицей, овощами и яйцом.'],
+            FR: ['Vermicelles de Riz au Poulet', 'Vermicelles de riz sautés au poulet, légumes et œufs brouillés.'],
+          },
+        },
+
+        // ==================== 9. MENU LAIN (5 ITEMS) ====================
+        {
+          id: 'pangsit-kuah',
+          name: 'Pangsit Kuah',
+          category: 'Menu Lain',
+          bestSeller: false,
+          price: 18000,
+          image: 'images/Pangsit Kuah.jpeg',
+          desc: 'Pangsit rebus isi daging gurih dalam kuah kaldu hangat bersama sayuran hijau.',
+          t: {
+            EN: ['Dumplings Soup (Pangsit Kuah)', 'Delicate boiled dumplings served in a warm savory broth with fresh vegetables.'],
+            ZH: ['鲜肉云吞汤', '皮薄馅嫩的云吞搭配清甜鲜美高汤与时令青菜。'],
+            JA: ['ワンタンスープ (パンシット・クア)', 'つるんとしたワンタンと野菜を旨味たっぷりの温かいスープで。'],
+            AR: ['حساء الزلابية (بانسيت كواه)', 'زلابية مسلوقة طرية في مرق دافئ ولذيذ مع الخضروات الطازجة.'],
+            KO: ['물만두 국물 요리 (팡싯 쿠아)', '부드러운 물만두와 신선한 야채가 담백하고 따뜻한 육수에 담긴 요리.'],
+            RU: ['Суп с вонтонами (Пангсит Куах)', 'Нежные отварные вонтоны в ароматном тёплом бульоне со свежими овощами.'],
+            FR: ['Soupe de Raviolis (Pangsit Kuah)', 'Raviolis pochés délicats servis dans un bouillon chaud parfumé aux légumes.'],
+          },
+        },
+        {
+          id: 'tumis-pangsit',
+          name: 'Tumis Pangsit',
+          category: 'Menu Lain',
+          bestSeller: false,
+          price: 25000,
+          image: 'images/Tumis Pangsit.jpeg',
+          desc: 'Pangsit lembut ditumis dengan bumbu gurih pedas manis bersama sayuran segar.',
+          t: {
+            EN: ['Dumplings Stir-Fried (Tumis Pangsit)', 'Tender dumplings wok-tossed in savory sauce with crisp vegetables.'],
+            ZH: ['酱爆炒云吞', '嫩滑云吞搭配秘制酱料与爽脆蔬菜大火翻炒。'],
+            JA: ['ワンタンの特製炒め (トゥミス・パンシット)', 'もちもちワンタンと新鮮野菜を甘辛い特製ソースで炒めた一品。'],
+            AR: ['زلابية مقلية مع الخضار (توميس بانسيت)', 'زلابية طرية مقلية بصلصة شهية مع الخضروات المقرمشة.'],
+            KO: ['만두 야채 볶음 (투미스 팡싯)', '부드러운 만두와 아삭한 야채를 특제 소스로 볶아낸 별미 요리.'],
+            RU: ['Жареные вонтоны с овощами (Тумис Пангсит)', 'Нежные вонтоны, обжаренные на воке в пикантном соусе со свежими овощами.'],
+            FR: ['Raviolis Sautés aux Légumes (Tumis Pangsit)', 'Raviolis tendres sautés au wok dans une sauce savoureuse avec légumes croquants.'],
+          },
+        },
+        {
+          id: 'soto-ayam',
+          name: 'Soto Ayam',
+          category: 'Menu Lain',
+          bestSeller: true,
+          price: 15000,
+          image: 'images/Soto Ayam.jpeg',
+          desc: 'Soto ayam kuah kuning kaya rempah dengan suwiran ayam, irisan telur, dan sayuran.',
+          t: {
+            EN: ['Chicken Soup (Soto Ayam)', 'Aromatic Indonesian turmeric chicken soup with shredded chicken, sliced egg, and vegetables.'],
+            ZH: ['印尼姜黄鸡汤 (Soto Ayam)', '金黄香料鸡汤，配手撕鸡肉、水煮蛋切片和爽脆蔬菜。'],
+            JA: ['ソト・アヤム (インドネシア風チキンスープ)', 'ウコンとスパイスが香る黄金スープに、ほぐし鶏・卵・野菜が入った定番スープ。'],
+            AR: ['حساء الدجاج الإندونيسي (سوتو أيام)', 'حساء دجاج عطري بالكركم والتوابل مع الدجاج والبيض والخضروات.'],
+            KO: ['인도네시아 닭고기 수프 (소토 아얌)', '강황과 향신료가 어우러진 황금빛 육수에 닭고기와 계란, 야채가 담긴 전통 수프.'],
+            RU: ['Куриный суп Сото Аям', 'Ароматный индонезийский куриный суп с куркумой, курицей, яйцом и овощами.'],
+            FR: ['Soupe de Poulet (Soto Ayam)', 'Bouillon indonésien parfumé au curcuma avec poulet effiloché, œuf et légumes.'],
+          },
+        },
+        {
+          id: 'soto-daging-sapi',
+          name: 'Soto Daging Sapi',
+          category: 'Menu Lain',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/Soto Daging Sapi.jpeg',
+          desc: 'Soto kuah kaldu gurih dengan potongan daging sapi empuk, irisan telur, dan sayuran.',
+          t: {
+            EN: ['Beef Soup (Soto Daging Sapi)', 'Savory Indonesian herbal soup with tender beef cubes, sliced egg, and vegetables.'],
+            ZH: ['印尼香料牛肉汤 (Soto Daging Sapi)', '慢炖软烂牛肉块融入香料高汤，配水煮蛋切片和新鲜蔬菜。'],
+            JA: ['牛肉のソトスープ (ソト・ダギン・サピ)', '柔らかい牛肉と卵、野菜をスパイス香る牛骨スープで味わう一杯。'],
+            AR: ['حساء لحم البقر (سوتو داجينغ سابي)', 'حساء إندونيسي غني مع مكعبات لحم البقر الطرية والبيض والخضروات.'],
+            KO: ['소고기 소토 수프 (소토 다깅 사피)', '부드러운 소고기와 계란, 야채가 깊고 진한 향신료 육수에 담긴 수프.'],
+            RU: ['Говяжий суп Сото (Сото Дагинг Сапи)', 'Наваристый пряный суп с нежными кусочками говядины, яйцом и овощами.'],
+            FR: ['Soupe de Bœuf (Soto Daging Sapi)', 'Bouillon parfumé aux épices avec cubes de bœuf tendres, œuf et légumes.'],
+          },
+        },
+        {
+          id: 'soto-babat',
+          name: 'Soto Babat',
+          category: 'Menu Lain',
+          bestSeller: false,
+          price: 20000,
+          image: 'images/Soto Babat.jpeg',
+          desc: 'Soto rempah hangat dengan potongan babat sapi empuk bersih, irisan telur, dan sayuran.',
+          t: {
+            EN: ['Tripe Soup (Soto Babat)', 'Traditional spiced broth with tender cleaned beef tripe, sliced egg, and vegetables.'],
+            ZH: ['印尼香料牛肚汤 (Soto Babat)', '处理干净且炖煮软糯的牛肚融入香料高汤，配鸡蛋切片和蔬菜。'],
+            JA: ['牛ハチノスのソトスープ (ソト・ババット)', '丁寧に下処理して柔らかく煮込んだ牛ハチノスと卵・野菜のスパイススープ。'],
+            AR: ['حساء الكرشة (سوتو بابات)', 'حساء تقليدي بالتوابل مع الكرشة الطرية النظيفة والبيض والخضروات.'],
+            KO: ['소 양(내장) 소토 수프 (소토 바밧)', '깔끔하게 손질해 부드럽게 삶은 소 양과 계란, 야채가 어우러진 전통 수프.'],
+            RU: ['Суп с рубцом (Сото Бабат)', 'Традиционный пряный бульон с нежным говяжьим рубцом, яйцом и овощами.'],
+            FR: ['Soupe de Tripes (Soto Babat)', 'Bouillon épicé traditionnel avec tripes de bœuf fondantes, œuf et légumes.'],
+          },
+        },
+
+        // ==================== 10. TAMBAHAN / ADD-ON (7 ITEMS) ====================
+        {
+          id: 'addon-ceker',
+          name: 'Ceker 3 Pcs',
+          category: 'Tambahan',
+          bestSeller: false,
+          price: 5000,
+          image: 'images/ceker.jpeg',
+          desc: 'Tambahan 3 potong ceker ayam empuk berbumbu gurih.',
+          t: {
+            EN: ['3 pcs Chicken Feet', 'Extra 3 pieces of tender braised chicken feet.'],
+            ZH: ['卤鸡爪（3只）', '额外加料3只软糯入味卤鸡爪。'],
+            JA: ['追加：鶏足 3本', '柔らかく煮込んだ鶏足（モミジ）3本の追加トッピング。'],
+            AR: ['أقدام دجاج (3 قطع)', 'إضافة 3 قطع من أقدام الدجاج الطرية المتبلة.'],
+            KO: ['닭발 추가 (3개)', '부드럽게 조린 닭발 3개 추가 토핑.'],
+            RU: ['Куриные лапки (3 шт.)', 'Дополнительные 3 нежные тушёные куриные лапки.'],
+            FR: ['Pattes de Poulet (3 pcs)', 'Supplément de 3 pattes de poulet mijotées fondantes.'],
+          },
+        },
+        {
+          id: 'addon-pangsit',
+          name: 'Pangsit 2 Pcs',
+          category: 'Tambahan',
+          bestSeller: false,
+          price: 6000,
+          image: 'images/Pangsit.jpeg',
+          desc: 'Tambahan 2 buah pangsit gurih.',
+          t: {
+            EN: ['2 pcs Dumplings', 'Extra 2 pieces of savory dumplings.'],
+            ZH: ['加料云吞（2只）', '额外加料2只鲜美云吞。'],
+            JA: ['追加：ワンタン 2個', 'ワンタン2個の追加トッピング。'],
+            AR: ['زلابية بانسيت (قطعتان)', 'إضافة قطعتين من الزلابية الشهية.'],
+            KO: ['만두 추가 (2개)', '담백한 만두 2개 추가 토핑.'],
+            RU: ['Вонтоны (2 шт.)', 'Дополнительные 2 вкусных вонтона.'],
+            FR: ['Raviolis (2 pcs)', 'Supplément de 2 raviolis savoureux.'],
+          },
+        },
+        {
+          id: 'addon-telur',
+          name: 'Telur',
+          category: 'Tambahan',
+          bestSeller: false,
+          price: 5000,
+          image: 'images/Telur.jpeg',
+          desc: 'Tambahan 1 butir telur ayam (ceplok / dadar / rebus).',
+          t: {
+            EN: ['Egg', 'Extra 1 farm-fresh egg (fried, omelet, or boiled).'],
+            ZH: ['加鸡蛋（1个）', '额外加1个新鲜鸡蛋（可选荷包蛋、煎蛋饼或水煮蛋）。'],
+            JA: ['追加：卵 1個', '卵1個の追加トッピング（目玉焼き・卵焼き・ゆで卵）。'],
+            AR: ['بيضة إضافية', 'إضافة بيضة طازجة (مقلية أو أومليت أو مسلوقة).'],
+            KO: ['계란 추가 (1개)', '신선한 계란 1개 추가 (프라이 / 부침 / 삶은 계란).'],
+            RU: ['Яйцо', 'Дополнительное яйцо (глазунья, омлет или варёное).'],
+            FR: ['Œuf', 'Supplément d’1 œuf frais (au plat, omelette ou dur).'],
+          },
+        },
+        {
+          id: 'addon-tahu',
+          name: 'Tahu',
+          category: 'Tambahan',
+          bestSeller: false,
+          price: 5000,
+          image: 'images/Tahu.jpeg',
+          desc: 'Tambahan tahu lembut gurih.',
+          t: {
+            EN: ['Tofu', 'Extra portion of savory tender tofu.'],
+            ZH: ['加料嫩豆腐', '额外加一份鲜嫩豆腐。'],
+            JA: ['追加：豆腐', '豆腐の追加トッピング。'],
+            AR: ['توفو إضافي', 'حصة إضافية من التوفو الطري.'],
+            KO: ['두부 추가', '부드러운 두부 추가 토핑.'],
+            RU: ['Тофу', 'Дополнительная порция нежного тофу.'],
+            FR: ['Tofu', 'Portion supplémentaire de tofu fondant.'],
+          },
+        },
+        {
+          id: 'addon-tetelan',
+          name: 'Tetelan',
+          category: 'Tambahan',
+          bestSeller: false,
+          price: 10000,
+          image: 'images/tetelan.jpeg',
+          desc: 'Tambahan potongan tetelan daging sapi empuk gurih.',
+          t: {
+            EN: ['Meat Trimmings (Tetelan)', 'Extra portion of tender, flavorful beef trimmings.'],
+            ZH: ['加料炖牛腩碎', '额外加一份软烂醇香的炖牛腩碎肉。'],
+            JA: ['追加：牛すじ肉 (テテラン)', '柔らかく煮込んだ牛すじ肉の追加トッピング。'],
+            AR: ['قطع لحم طرية (تيتيلان)', 'حصة إضافية من قطع لحم البقر الطرية والغنية بالنكهة.'],
+            KO: ['소고기 스지 고기 추가', '부드럽게 삶은 고소한 소고기 스지 추가 토핑.'],
+            RU: ['Говяжья обрезь (Тетелан)', 'Дополнительная порция нежного тушёного мяса говядины.'],
+            FR: ['Morceaux de Bœuf Fondants (Tetelan)', 'Portion supplémentaire de morceaux de bœuf mijotés.'],
+          },
+        },
+        {
+          id: 'addon-iga',
+          name: 'Iga 2 Pcs',
+          category: 'Tambahan',
+          bestSeller: false,
+          price: 15000,
+          image: 'images/Iga.jpeg',
+          desc: 'Tambahan 2 potong iga sapi empuk berdaging.',
+          t: {
+            EN: ['2 pcs Ribs', 'Extra 2 pieces of tender, meaty beef ribs.'],
+            ZH: ['加料炖牛排骨（2块）', '额外加2块软烂多汁的炖牛肋排。'],
+            JA: ['追加：牛スペアリブ 2本', '柔らかく煮込んだジューシーな牛リブ肉2本の追加トッピング。'],
+            AR: ['أضلاع لحم بقري (قطعتان)', 'إضافة قطعتين من أضلاع اللحم البقري الطرية.'],
+            KO: ['소갈비 추가 (2대)', '부드럽고 살코기가 풍부한 소갈비 2대 추가 토핑.'],
+            RU: ['Говяжьи рёбрышки (2 шт.)', 'Дополнительные 2 нежных мясных говяжьих рёбрышка.'],
+            FR: ['Travers de Bœuf (2 pcs)', 'Supplément de 2 côtes de bœuf tendres et charnues.'],
+          },
+        },
+        {
+          id: 'addon-krupuk-pangsit',
+          name: 'Krupuk Pangsit',
+          category: 'Tambahan',
+          bestSeller: false,
+          price: 5000,
+          image: 'images/kerupuk pangsit.jpeg',
+          desc: 'Kerupuk kulit pangsit goreng renyah gurih.',
+          t: {
+            EN: ['Wonton Crackers', 'Crispy golden fried wonton crackers on the side.'],
+            ZH: ['香脆炸云吞皮', '炸至金黄酥脆的云吞脆片，佐餐必备。'],
+            JA: ['揚げワンタンチップス', 'カリッと香ばしく揚げたワンタン皮せんべい。'],
+            AR: ['رقائق الزلابية المقرمشة', 'رقائق زلابية مقلية ذهبية ومقرمشة كطبق جانبي.'],
+            KO: ['바삭한 만두피 크래커', '황금빛으로 바삭하게 튀겨낸 만두피 과자.'],
+            RU: ['Хрустящие чипсы из теста вонтон', 'Золотистые хрустящие крекеры из теста вонтон.'],
+            FR: ['Crackers Wonton Croustillants', 'Feuilles de wonton frites dorées et croustillantes.'],
+          },
+        },
+
+        // ==================== 11. MINUMAN (14 ITEMS) ====================
+        {
+          id: 'jus-jeruk',
+          name: 'Jus Jeruk',
+          category: 'Minuman',
+          bestSeller: false,
+          price: 15000,
+          image: 'images/Jus Jeruk.jpeg',
+          desc: 'Jus buah jeruk segar alami disajikan dingin menyegarkan.',
+          t: {
+            EN: ['Orange Juice', 'Freshly blended sweet orange juice served chilled.'],
+            ZH: ['鲜榨橙汁', '新鲜甜橙现榨冰镇，清爽维C。'],
+            JA: ['オレンジジュース', 'フレッシュな甘酸っぱいオレンジジュース。'],
+            AR: ['عصير برتقال طازج', 'عصير برتقال طازج ومنعش يقدم بارداً.'],
+            KO: ['오렌지 주스', '신선한 오렌지를 갈아 시원하게 제공하는 생과일 주스.'],
+            RU: ['Апельсиновый сок', 'Свежий охлаждённый апельсиновый сок.'],
+            FR: ['Jus d’Orange', 'Jus d’orange frais servi bien glacé.'],
+          },
+        },
+        {
+          id: 'jus-mangga',
+          name: 'Jus Mangga',
+          category: 'Minuman',
+          bestSeller: true,
+          price: 18000,
+          image: 'images/JUs Mangga.jpeg',
+          desc: 'Jus mangga matang manis kental dan segar.',
+          t: {
+            EN: ['Mango Juice', 'Thick, sweet, and refreshing ripe tropical mango juice.'],
+            ZH: ['鲜榨芒果汁', '香浓顺滑的熟芒果现打果汁，热带风味十足。'],
+            JA: ['マンゴージュース', '完熟マンゴーを使った濃厚で甘いトロピカルジュース。'],
+            AR: ['عصير مانجو طازج', 'عصير مانجو استوائي ناضج وكثيف ومنعش.'],
+            KO: ['망고 주스', '잘 익은 열대 망고를 진하고 시원하게 갈아낸 생과일 주스.'],
+            RU: ['Манговый сок', 'Густой, сладкий и освежающий сок из спелого манго.'],
+            FR: ['Jus de Mangue', 'Jus de mangue mûre onctueux, doux et rafraîchissant.'],
+          },
+        },
+        {
+          id: 'jus-alpukad',
+          name: 'Jus Alpukad',
+          category: 'Minuman',
+          bestSeller: false,
+          price: 18000,
+          image: 'images/Jus Alpukat.jpeg',
+          desc: 'Jus alpukat mentega lembut creamy dengan sentuhan susu cokelat.',
+          t: {
+            EN: ['Avocado Juice', 'Rich, creamy Indonesian-style blended avocado smoothie with a drizzle of chocolate milk.'],
+            ZH: ['招牌牛油果奶昔汁', '绵密醇厚的印尼风味牛油果泥，淋上香甜巧克力酱。'],
+            JA: ['アボカドジュース', '濃厚クリーミーなインドネシア定番アボカドスムージー（チョコソース添え）。'],
+            AR: ['عصير أفوكادو كريمي', 'عصير أفوكادو غني وكريمي على الطريقة الإندونيسية مع لمسة من الحليب بالشوكولاتة.'],
+            KO: ['아보카도 주스', '부드럽고 진한 인도네시아식 아보카도 스무디에 초코 시럽을 곁들인 인기 음료.'],
+            RU: ['Сок из авокадо', 'Нежный кремовый смузи из авокадо по-индонезийски с шоколадным молоком.'],
+            FR: ['Jus d’Avocat Crémeux', 'Smoothie onctueux à l’avocat façon indonésienne avec un filet de lait chocolaté.'],
+          },
+        },
+        {
+          id: 'jus-semangka',
+          name: 'Jus Semangka',
+          category: 'Minuman',
+          bestSeller: false,
+          price: 15000,
+          image: 'images/Jus Semangka.jpeg',
+          desc: 'Jus semangka merah segar dingin pelepas dahaga.',
+          t: {
+            EN: ['Watermelon Juice', 'Chilled, hydrating fresh red watermelon juice.'],
+            ZH: ['冰镇西瓜汁', '清甜解暑的新鲜红瓤西瓜汁。'],
+            JA: ['スイカジュース', 'みずみずしくて爽快な冷たいスイカジュース。'],
+            AR: ['عصير بطيخ طازج', 'عصير بطيخ أحمر طازج ومثلج يروي العطش.'],
+            KO: ['수박 주스', '시원하고 달콤한 생과일 수박 주스.'],
+            RU: ['Арбузный сок', 'Охлаждённый освежающий сок из спелого красного арбуза.'],
+            FR: ['Jus de Pastèque', 'Jus de pastèque rouge fraîchement mixé et bien glacé.'],
+          },
+        },
+        {
+          id: 'jus-buah-naga',
+          name: 'Jus Buah Naga',
+          category: 'Minuman',
+          bestSeller: false,
+          price: 18000,
+          image: 'images/Jus Buah Naga.jpeg',
+          desc: 'Jus buah naga merah segar kaya antioksidan.',
+          t: {
+            EN: ['Dragon Fruit Juice', 'Vibrant, refreshing red dragon fruit juice packed with antioxidants.'],
+            ZH: ['红心火龙果汁', '色泽艳丽、清甜爽口的新鲜红心火龙果汁。'],
+            JA: ['ドラゴンフルーツジュース', '鮮やかな赤色のトロピカルなドラゴンフルーツジュース。'],
+            AR: ['عصير فاكهة التنين', 'عصير فاكهة التنين الحمراء المنعش والغني بمضادات الأكسدة.'],
+            KO: ['용과 주스 (드래곤후르츠)', '진한 붉은빛의 신선하고 상큼한 열대 용과 주스.'],
+            RU: ['Сок из питахайи (драконьего фрукта)', 'Яркий освежающий сок из красной питахайи.'],
+            FR: ['Jus de Fruit du Dragon', 'Jus rafraîchissant de fruit du dragon rouge riche en antioxydants.'],
+          },
+        },
+        {
+          id: 'teh-botol',
+          name: 'Teh Botol',
+          category: 'Minuman',
+          bestSeller: false,
+          price: 7000,
+          image: 'images/teh botol.jpeg',
+          desc: 'Teh melati kemasan botol dingin legendaris Indonesia.',
+          t: {
+            EN: ['Tea Bottle (Teh Botol)', 'Iconic chilled Indonesian bottled jasmine tea.'],
+            ZH: ['印尼经典瓶装茉莉花茶', '冰镇印尼国民品牌茉莉花茶饮料。'],
+            JA: ['テ・ボトル (ジャスミン茶)', 'インドネシア定番の冷たいボトル入りジャスミンティー。'],
+            AR: ['شاي الياسمين المعبأ (تيه بوتول)', 'شاي الياسمين الإندونيسي الشهير المقدم بارداً.'],
+            KO: ['테 보톨 (병 자스민차)', '인도네시아 국민 자스민 차 음료.'],
+            RU: ['Бутылочный чай Тех Ботол', 'Легендарный охлаждённый индонезийский жасминовый чай.'],
+            FR: ['Thé en Bouteille (Teh Botol)', 'L’iconique thé au jasmin indonésien servi bien frais.'],
+          },
+        },
+        {
+          id: 'aqua',
+          name: 'Aqua',
+          category: 'Minuman',
+          bestSeller: false,
+          price: 5000,
+          image: 'images/aqua.jpeg',
+          desc: 'Air mineral pegunungan Aqua higienis.',
+          t: {
+            EN: ['Mineral Water (Aqua)', 'Pure bottled mineral water (chilled or room temperature).'],
+            ZH: ['Aqua 矿泉水', '卫生密封瓶装天然矿泉水。'],
+            JA: ['ミネラルウォーター (Aqua)', '衛生的なボトル入りミネラルウォーター。'],
+            AR: ['مياه معدنية (أكوا)', 'مياه معدنية نقية معبأة.'],
+            KO: ['생수 (아쿠아)', '깨끗한 병입 미네랄 워터.'],
+            RU: ['Минеральная вода Aqua', 'Чистая питьевая минеральная вода в бутылке.'],
+            FR: ['Eau Minérale (Aqua)', 'Eau minérale pure en bouteille.'],
+          },
+        },
+        {
+          id: 'temulawak',
+          name: 'Temulawak',
+          category: 'Minuman',
+          bestSeller: false,
+          price: 7000,
+          image: 'images/temulawak.jpeg',
+          desc: 'Minuman soda herbal temulawak klasik dingin menyegarkan.',
+          t: {
+            EN: ['Temulawak (Herbal Soda)', 'Classic Indonesian sweet herbal curcuma soda served chilled.'],
+            ZH: ['印尼姜黄草本汽水', '经典印尼传统姜黄草本风味碳酸饮料，冰爽解腻。'],
+            JA: ['テムラワック (ハーブソーダ)', 'インドネシア伝統のウコン系ハーブ炭酸ドリンク。'],
+            AR: ['مشروب تيمولاواك العشبي', 'مشروب غازي عشبي تقليدي منعش يقدم بارداً.'],
+            KO: ['테물라왁 (전통 허브 소다)', '인도네시아 전통 강황 허브 향의 시원한 탄산음료.'],
+            RU: ['Травяная газировка Темулавак', 'Классический индонезийский сладкий травяной напиток со льдом.'],
+            FR: ['Temulawak (Soda aux Herbes)', 'Soda traditionnel indonésien aux plantes servi bien frais.'],
+          },
+        },
+        {
+          id: 'cocacola-can',
+          name: 'CocaCola Can',
+          category: 'Minuman',
+          bestSeller: false,
+          price: 12000,
+          image: 'images/cococola can.jpeg',
+          desc: 'Coca-Cola kaleng dingin menyegarkan.',
+          t: {
+            EN: ['Coca-Cola Can', 'Chilled canned Coca-Cola.'],
+            ZH: ['冰镇罐装可口可乐', '冰凉畅爽罐装可口可乐。'],
+            JA: ['コカ・コーラ (缶)', 'よく冷えた缶入りコカ・コーラ。'],
+            AR: ['كوكاكولا علبة', 'علبة كوكاكولا باردة ومنعشة.'],
+            KO: ['코카콜라 캔', '시원한 캔 코카콜라.'],
+            RU: ['Кока-Кола (банка)', 'Охлаждённая баночная Кока-Кола.'],
+            FR: ['Coca-Cola (Canette)', 'Canette de Coca-Cola bien fraîche.'],
+          },
+        },
+        {
+          id: 'es-teh-hangat',
+          name: 'Es Teh/Hangat',
+          category: 'Minuman',
+          bestSeller: true,
+          price: 6000,
+          image: 'images/teh hangat dan dingin.jpeg',
+          desc: 'Teh seduh harum disajikan dingin dengan es batu atau hangat.',
+          t: {
+            EN: ['Ice / Hot Tea', 'Freshly brewed aromatic tea served iced or hot.'],
+            ZH: ['冰红茶 / 热茶', '现泡香浓茶饮，可选加冰或热饮。'],
+            JA: ['アイスティー / ホットティー', '香り豊かな淹れたてのお茶（アイスまたはホット）。'],
+            AR: ['شاي مثلج / ساخن', 'شاي طازج يقدم مثلجاً أو ساخناً حسب الرغبة.'],
+            KO: ['아이스 티 / 따뜻한 차', '향긋하게 우려낸 차 (아이스 또는 핫 선택 가능).'],
+            RU: ['Холодный / горячий чай', 'Свежезаваренный ароматный чай со льдом или горячий.'],
+            FR: ['Thé Glacé / Chaud', 'Thé fraîchement infusé servi glacé ou chaud.'],
+          },
+        },
+        {
+          id: 'es-jeruk-hangat',
+          name: 'Es Jeruk / Hangat',
+          category: 'Minuman',
+          bestSeller: false,
+          price: 7000,
+          image: 'images/jeruk hangat dan dingin.jpeg',
+          desc: 'Perasan jeruk asli segar disajikan dingin dengan es atau hangat.',
+          t: {
+            EN: ['Ice / Hot Oranges', 'Freshly squeezed citrus drink served iced or warm.'],
+            ZH: ['鲜榨冰橙饮 / 热橙饮', '新鲜橙子现榨，可选冰镇或温热。'],
+            JA: ['アイスオレンジ / ホットオレンジ', '搾りたてのフレッシュオレンジドリンク（アイスまたはホット）。'],
+            AR: ['عصير برتقال مثلج / دافئ', 'مشروب برتقال طازج معصور يقدم بارداً أو دافئاً.'],
+            KO: ['아이스 오렌지 / 따뜻한 오렌지차', '직접 짠 신선한 오렌지 음료 (아이스 또는 따뜻하게 선택 가능).'],
+            RU: ['Холодный / тёплый апельсиновый напиток', 'Свежевыжатый апельсиновый напиток со льдом или тёплый.'],
+            FR: ['Orange Pressée Glacée / Chaude', 'Jus d’orange fraîchement pressé servi glacé ou chaud.'],
+          },
+        },
+        {
+          id: 'es-lime-tea',
+          name: 'Es Lime Tea',
+          category: 'Minuman',
+          bestSeller: false,
+          price: 7000,
+          image: 'images/Lemon Tea.jpeg',
+          desc: 'Es teh segar dengan perasan jeruk nipis harum.',
+          t: {
+            EN: ['Ice Lime Tea', 'Refreshing iced tea infused with freshly squeezed lime.'],
+            ZH: ['冰青柠红茶', '醇香红茶加入新鲜青柠汁与冰块，酸甜解腻。'],
+            JA: ['アイスライムティー', 'フレッシュライムを搾った爽快なアイスライムティー。'],
+            AR: ['شاي مثلج بالليمون الأخضر', 'شاي مثلج منعش مع عصير الليمون الأخضر الطازج.'],
+            KO: ['아이스 라임티', '상큼한 생라임 즙을 더한 시원한 아이스 티.'],
+            RU: ['Холодный чай с лаймом', 'Освежающий чай со льдом и соком свежего лайма.'],
+            FR: ['Thé Glacé au Citron Vert', 'Thé glacé rafraîchissant relevé de jus de citron vert frais.'],
+          },
+        },
+        {
+          id: 'es-lime',
+          name: 'Es Lime',
+          category: 'Minuman',
+          bestSeller: false,
+          price: 7000,
+          image: 'images/Lime.jpeg',
+          desc: 'Minuman perasan jeruk nipis segar dingin menyegarkan.',
+          t: {
+            EN: ['Ice Lime', 'Zesty, thirst-quenching chilled fresh limeade.'],
+            ZH: ['冰鲜青柠汁', '新鲜青柠现榨加冰，酸爽解渴。'],
+            JA: ['アイスライムジュース', 'フレッシュライムの酸味が爽やかな冷たいドリンク。'],
+            AR: ['عصير ليمون أخضر مثلج', 'مشروب الليمون الأخضر الطازج والمثلج.'],
+            KO: ['아이스 라임 에이드', '상큼한 생라임으로 만든 시원한 갈증 해소 음료.'],
+            RU: ['Холодный лаймовый напиток', 'Освежающий охлаждённый напиток из свежего лайма.'],
+            FR: ['Citronnade Glacée au Citron Vert', 'Boisson fraîche et acidulée au citron vert pressé.'],
+          },
+        },
+        {
+          id: 'josua',
+          name: 'Josua',
+          category: 'Minuman',
+          bestSeller: false,
+          price: 8000,
+          image: 'images/Extra Joss.jpeg',
+          desc: 'Minuman favorit warung: Extra Joss dingin berpadu susu kental manis creamy.',
+          t: {
+            EN: ['Josua (Extra Joss Ice With Milk)', 'Popular Indonesian warung energy drink: iced Extra Joss blended with sweet creamy milk.'],
+            ZH: ['印尼招牌能量奶饮 (Josua)', '印尼大排档人气特饮：冰镇 Extra Joss 能量饮融合香甜炼乳。'],
+            JA: ['ジョスア (エクストラジョス・ミルク)', 'ワルン定番の元気ドリンク！冷たいエナジードリンクと練乳のクリーミーな一杯。'],
+            AR: ['جوسوا (مشروب الطاقة بالحليب المثلج)', 'مشروب إندونيسي شهير: إكسترا جوس مثلج ممزوج بالحليب المحلى الكريمي.'],
+            KO: ['조수아 (엑스트라 조스 밀크 아이스)', '인도네시아 와룽 인기 음료: 시원한 엑스트라 조스에 달콤한 연유를 섞은 음료.'],
+            RU: ['Джошуа (Extra Joss со льдом и молоком)', 'Популярный напиток варунгов: ледяной Extra Joss со сладким сгущённым молоком.'],
+            FR: ['Josua (Extra Joss Glacé au Lait)', 'Boisson populaire des warungs : Extra Joss glacé mélangé à du lait concentré sucré.'],
+          },
+        },
+      ];
+
+      // App State
+      const state = {
+        lang: 'ID',
+        branchIndex: 0,
+        activeCategory: 'Best Seller',
+        searchQuery: '',
+        orderType: 'Dine-In (Makan di Tempat)',
+        cart: {}, // { [itemId]: quantity }
+      };
+
+      // DOM Elements Cache
+      const els = {
+        openLangBtn: document.getElementById('open-lang-btn'),
+        currentLangFlag: document.getElementById('current-lang-flag'),
+        currentLangCode: document.getElementById('current-lang-code'),
+        branchSelectorBtn: document.getElementById('branch-selector-btn'),
+        heroLocationBtn: document.getElementById('hero-location-btn'),
+        activeBranchText: document.getElementById('active-branch-text'),
+        searchInput: document.getElementById('search-input'),
+        clearSearchBtn: document.getElementById('clear-search-btn'),
+
+        categoryScroller: document.getElementById('category-scroller'),
+        categoryCountPill: document.getElementById('category-count-pill'),
+        featuredStripSection: document.getElementById('featured-strip-section'),
+        popularCarousel: document.getElementById('popular-carousel'),
+        viewAllMenuBtn: document.getElementById('view-all-menu-btn'),
+        showAllFilterBtn: document.getElementById('show-all-filter-btn'),
+
+        activeCategoryTitle: document.getElementById('active-category-title'),
+        menuResultSubtitle: document.getElementById('menu-result-subtitle'),
+        menuGrid: document.getElementById('menu-grid'),
+        emptyState: document.getElementById('empty-state'),
+        resetSearchBtn: document.getElementById('reset-search-btn'),
+
+        // Bottom Nav
+        navHomeBtn: document.getElementById('nav-home-btn'),
+        navMenuBtn: document.getElementById('nav-menu-btn'),
+        navCartBtn: document.getElementById('nav-cart-btn'),
+        navLocationBtn: document.getElementById('nav-location-btn'),
+        navLangBtn: document.getElementById('nav-lang-btn'),
+        cartBadgeCount: document.getElementById('cart-badge-count'),
+
+        // Language Modal
+        langModal: document.getElementById('lang-modal'),
+        langBackdrop: document.getElementById('lang-backdrop'),
+        closeLangBtn: document.getElementById('close-lang-btn'),
+        langOptionsGrid: document.getElementById('lang-options-grid'),
+
+        // Location Modal
+        locationModal: document.getElementById('location-modal'),
+        locationBackdrop: document.getElementById('location-backdrop'),
+        closeLocationBtn: document.getElementById('close-location-btn'),
+        branchOptionCards: document.querySelectorAll('.branch-option-card'),
+
+        // Cart Drawer
+        cartDrawer: document.getElementById('cart-drawer'),
+        cartBackdrop: document.getElementById('cart-backdrop'),
+        closeCartBtn: document.getElementById('close-cart-btn'),
+        cartEmptyView: document.getElementById('cart-empty-view'),
+        cartBrowseBtn: document.getElementById('cart-browse-btn'),
+        cartItemsWrapper: document.getElementById('cart-items-wrapper'),
+        cartItemsList: document.getElementById('cart-items-list'),
+        clearAllCartBtn: document.getElementById('clear-all-cart-btn'),
+        cartOrderForm: document.getElementById('cart-order-form'),
+        orderBranchSelect: document.getElementById('order-branch-select'),
+        orderTypeBtns: document.querySelectorAll('.order-type-btn'),
+        inputCustomerName: document.getElementById('input-customer-name'),
+        inputTableAddress: document.getElementById('input-table-address'),
+        inputOrderNotes: document.getElementById('input-order-notes'),
+        cartValidationError: document.getElementById('cart-validation-error'),
+        cartDrawerFooter: document.getElementById('cart-drawer-footer'),
+        cartGrandTotal: document.getElementById('cart-grand-total'),
+        cartTotalQtyText: document.getElementById('cart-total-qty-text'),
+        sendWhatsappBtn: document.getElementById('send-whatsapp-btn'),
+
+        toastBox: document.getElementById('toast-box'),
+      };
+
+      let toastTimeout = null;
+
+      function formatRupiah(num) {
+        return 'Rp ' + Number(num).toLocaleString('id-ID');
+      }
+
+      // Dynamic Translation Helpers for Categories & Menu Items
+      function getCatLabel(catId) {
+        if (catId === 'ALL') {
+          return (I18N[state.lang] || I18N.ID).allItemsBtn;
+        }
+        const cat = CATEGORIES.find((c) => c.id === catId);
+        if (!cat) return catId;
+        return (cat.labels && cat.labels[state.lang]) || cat.label;
+      }
+
+      function getItemName(item) {
+        if (state.lang === 'ID' || !item.t || !item.t[state.lang]) {
+          return item.name;
+        }
+        return item.t[state.lang][0] || item.name;
+      }
+
+      function getItemDesc(item) {
+        if (state.lang === 'ID' || !item.t || !item.t[state.lang]) {
+          return item.desc;
+        }
+        return item.t[state.lang][1] || item.desc;
+      }
+
+      function showToast(msg) {
+        els.toastBox.textContent = msg;
+        els.toastBox.classList.remove('opacity-0');
+        els.toastBox.classList.add('opacity-100');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          els.toastBox.classList.remove('opacity-100');
+          els.toastBox.classList.add('opacity-0');
+        }, 1800);
+      }
+
+      // Apply Translations & RTL/LTR Direction
+      function applyLanguage(langCode) {
+        const langObj = LANGUAGES.find((l) => l.code === langCode) || LANGUAGES[0];
+        state.lang = langObj.code;
+
+        document.documentElement.lang = langObj.code.toLowerCase();
+        document.documentElement.dir = langObj.dir;
+
+        els.currentLangFlag.textContent = langObj.flag;
+        els.currentLangCode.textContent = langObj.code;
+
+        const dict = I18N[state.lang] || I18N.ID;
+
+        document.querySelectorAll('[data-i18n]').forEach((el) => {
+          const key = el.getAttribute('data-i18n');
+          if (dict[key]) {
+            el.textContent = dict[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+          const key = el.getAttribute('data-i18n-placeholder');
+          if (dict[key]) {
+            el.setAttribute('placeholder', dict[key]);
+          }
+        });
+
+        renderLanguageOptions();
+        renderCategories();
+        renderPopularStrip();
+        renderMenuGrid();
+        updateCartUI();
+      }
+
+      // Render 8 Language Options inside Modal
+      function renderLanguageOptions() {
+        els.langOptionsGrid.innerHTML = LANGUAGES.map((lang) => {
+          const isSelected = state.lang === lang.code;
+          return `
+            <button
+              type="button"
+              data-select-lang="${lang.code}"
+              class="flex items-center justify-between p-3 rounded-2xl border text-start transition-all ${
+                isSelected
+                  ? 'bg-ink text-white border-ink font-bold shadow-sm'
+                  : 'bg-subtle/60 hover:bg-subtle text-ink border-hairline font-medium'
+              }"
+            >
+              <div class="flex items-center gap-2.5 min-w-0">
+                <span class="text-base">${lang.flag}</span>
+                <span class="text-xs truncate">${lang.name}</span>
+              </div>
+              <span class="text-[10px] font-bold opacity-75">${lang.code}</span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Render Horizontal Category Scroller (Icon Box + Label Underneath)
+      function renderCategories() {
+        const dict = I18N[state.lang] || I18N.ID;
+        if (els.categoryCountPill && dict.categoryCount) {
+          els.categoryCountPill.textContent = dict.categoryCount;
+        }
+
+        els.categoryScroller.innerHTML = CATEGORIES.map((cat) => {
+          const isActive = state.activeCategory === cat.id;
+          const localizedLabel = getCatLabel(cat.id);
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-category="${cat.id}"
+              class="group flex flex-col items-center shrink-0 w-[76px] focus:outline-none"
+            >
+              <div
+                class="w-[66px] h-[66px] rounded-2xl border flex items-center justify-center transition-all duration-200 ${
+                  isActive
+                    ? 'bg-ink text-white border-ink shadow-md scale-[1.02]'
+                    : 'bg-subtle/80 text-ink border-hairline group-hover:border-ink group-hover:bg-surface'
+                }"
+              >
+                ${cat.svg}
+              </div>
+              <span
+                class="mt-2 text-[11px] leading-tight text-center line-clamp-2 transition-colors ${
+                  isActive ? 'font-extrabold text-ink' : 'font-medium text-charcoal group-hover:text-ink'
+                }"
+              >
+                ${localizedLabel}
+              </span>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Render Popular Horizontal Strip (Real Full-Color Photos)
+      function renderPopularStrip() {
+        const popularItems = MENU_ITEMS.filter((item) => item.bestSeller);
+        els.popularCarousel.innerHTML = popularItems
+          .map((item) => {
+            const qty = state.cart[item.id] || 0;
+            const localizedName = getItemName(item);
+            return `
+              <div class="shrink-0 w-44 rounded-2xl border border-hairline bg-surface p-2.5 flex flex-col justify-between shadow-card hover:border-ink transition-all group">
+                <div>
+                  <div class="w-full h-28 rounded-xl bg-subtle mb-2.5 overflow-hidden relative">
+                    <img
+                      src="${item.image}"
+                      alt="${localizedName}"
+                      loading="lazy"
+                      class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      onerror="this.onerror=null;this.src='https://placehold.co/400x300/f3f3f3/111111?text=Menu+Tanpa+Nama';"
+                    />
+                  </div>
+                  <h4 class="text-xs font-bold text-ink line-clamp-2 leading-snug">
+                    ${localizedName}
+                  </h4>
+                </div>
+                <div class="mt-3 pt-2 border-t border-hairline/70 flex items-center justify-between gap-1">
+                  <span class="text-xs font-extrabold text-ink">
+                    ${formatRupiah(item.price)}
+                  </span>
+                  ${
+                    qty === 0
+                      ? `<button
+                          type="button"
+                          data-cart-action="add"
+                          data-id="${item.id}"
+                          class="w-7 h-7 rounded-full bg-ink text-white hover:bg-charcoal flex items-center justify-center text-sm font-bold transition-transform active:scale-90"
+                          aria-label="Tambah ${localizedName}"
+                        >+</button>`
+                      : `<div class="inline-flex items-center gap-1 bg-ink text-white rounded-full px-1.5 py-0.5 text-[11px] font-bold">
+                          <button type="button" data-cart-action="dec" data-id="${item.id}" class="w-4 h-4 flex items-center justify-center">&minus;</button>
+                          <span>${qty}</span>
+                          <button type="button" data-cart-action="inc" data-id="${item.id}" class="w-4 h-4 flex items-center justify-center">+</button>
+                        </div>`
+                  }
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+      }
+
+      // Filter Menu Items (Matches both Indonesian original & active translated language)
+      function getFilteredMenu() {
+        const q = state.searchQuery.trim().toLowerCase();
+
+        return MENU_ITEMS.filter((item) => {
+          const localizedName = getItemName(item).toLowerCase();
+          const localizedDesc = getItemDesc(item).toLowerCase();
+          const localizedCat = getCatLabel(item.category).toLowerCase();
+
+          const matchSearch =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            item.category.toLowerCase().includes(q) ||
+            localizedName.includes(q) ||
+            localizedDesc.includes(q) ||
+            localizedCat.includes(q);
+
+          if (!matchSearch) return false;
+
+          if (state.activeCategory === 'ALL') return true;
+          if (state.activeCategory === 'Best Seller') return item.bestSeller;
+          return item.category === state.activeCategory;
+        });
+      }
+
+      // Render Main Menu Grid
+      function renderMenuGrid() {
+        const items = getFilteredMenu();
+        const dict = I18N[state.lang] || I18N.ID;
+
+        // Toggle Popular Strip visibility
+        if (state.activeCategory === 'Best Seller' && !state.searchQuery.trim()) {
+          els.featuredStripSection.classList.remove('hidden');
+        } else {
+          els.featuredStripSection.classList.add('hidden');
+        }
+
+        // Update Section Heading & Subtitle
+        if (state.activeCategory === 'ALL') {
+          els.activeCategoryTitle.textContent = dict.allItemsBtn;
+          els.menuResultSubtitle.textContent = dict.showingAll.replace('{n}', items.length);
+        } else {
+          const localizedCatTitle = getCatLabel(state.activeCategory);
+          els.activeCategoryTitle.textContent = localizedCatTitle;
+          els.menuResultSubtitle.textContent = dict.showingCat
+            .replace('{n}', items.length)
+            .replace('{cat}', localizedCatTitle);
+        }
+
+        if (items.length === 0) {
+          els.menuGrid.innerHTML = '';
+          els.emptyState.classList.remove('hidden');
+          return;
+        }
+
+        els.emptyState.classList.add('hidden');
+
+        els.menuGrid.innerHTML = items
+          .map((item, idx) => {
+            const qty = state.cart[item.id] || 0;
+            const localizedName = getItemName(item);
+            const localizedDesc = getItemDesc(item);
+            const localizedCat = getCatLabel(item.category);
+            return `
+              <article
+                style="animation-delay: ${Math.min(idx * 25, 220)}ms"
+                class="animate-card rounded-2xl border border-hairline bg-surface p-3 flex gap-3.5 items-center shadow-card hover:border-ink transition-all group"
+              >
+                <!-- Full-Color Real Food Photograph -->
+                <div class="w-24 h-24 sm:w-28 sm:h-28 shrink-0 rounded-2xl bg-subtle border border-hairline/60 relative overflow-hidden">
+                  <img
+                    src="${item.image}"
+                    alt="${localizedName}"
+                    loading="lazy"
+                    class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    onerror="this.onerror=null;this.src='https://placehold.co/400x400/f3f3f3/111111?text=Menu+Tanpa+Nama';"
+                  />
+                  ${
+                    item.bestSeller
+                      ? `<span class="absolute top-1.5 start-1.5 px-1.5 py-0.5 rounded bg-ink/90 text-white text-[9px] font-bold uppercase tracking-wider shadow-sm">Best</span>`
+                      : ''
+                  }
+                </div>
+
+                <!-- Dish Details -->
+                <div class="flex-1 min-w-0 flex flex-col justify-between">
+                  <div>
+                    <span class="text-[10px] font-semibold uppercase tracking-wider text-muted">
+                      ${localizedCat}
+                    </span>
+                    <h4 class="text-sm font-bold text-ink leading-snug mt-0.5">
+                      ${localizedName}
+                    </h4>
+                    <p class="text-[11px] text-charcoal line-clamp-2 mt-1 leading-relaxed">
+                      ${localizedDesc}
+                    </p>
+                  </div>
+
+                  <div class="mt-2.5 pt-2 border-t border-hairline/60 flex items-center justify-between gap-2">
+                    <span class="text-sm font-extrabold text-ink">
+                      ${formatRupiah(item.price)}
+                    </span>
+
+                    ${
+                      qty === 0
+                        ? `<button
+                            type="button"
+                            data-cart-action="add"
+                            data-id="${item.id}"
+                            class="w-8 h-8 rounded-full bg-ink text-white hover:bg-charcoal flex items-center justify-center text-base font-bold transition-transform active:scale-90"
+                            aria-label="Tambah ${localizedName}"
+                          >+</button>`
+                        : `<div class="inline-flex items-center gap-1.5 bg-ink text-white rounded-full px-2 py-1 text-xs font-bold">
+                            <button
+                              type="button"
+                              data-cart-action="dec"
+                              data-id="${item.id}"
+                              class="w-5 h-5 rounded-full hover:bg-white/20 flex items-center justify-center"
+                              aria-label="Kurangi"
+                            >&minus;</button>
+                            <span class="min-w-[16px] text-center">${qty}</span>
+                            <button
+                              type="button"
+                              data-cart-action="inc"
+                              data-id="${item.id}"
+                              class="w-5 h-5 rounded-full hover:bg-white/20 flex items-center justify-center"
+                              aria-label="Tambah"
+                            >+</button>
+                          </div>`
+                    }
+                  </div>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      // Compute Cart Totals
+      function getCartMetrics() {
+        let totalQty = 0;
+        let grandTotal = 0;
+        const lines = [];
+
+        Object.entries(state.cart).forEach(([id, qty]) => {
+          if (qty <= 0) return;
+          const dish = MENU_ITEMS.find((m) => m.id === id);
+          if (!dish) return;
+          const subtotal = dish.price * qty;
+          totalQty += qty;
+          grandTotal += subtotal;
+          lines.push({ ...dish, qty, subtotal });
+        });
+
+        return { totalQty, grandTotal, lines };
+      }
+
+      // Sync Cart Drawer & Badge UI
+      function updateCartUI() {
+        const { totalQty, grandTotal, lines } = getCartMetrics();
+
+        els.cartBadgeCount.textContent = totalQty;
+        els.cartGrandTotal.textContent = formatRupiah(grandTotal);
+        els.cartTotalQtyText.textContent = `${totalQty} Item`;
+
+        if (lines.length === 0) {
+          els.cartEmptyView.classList.remove('hidden');
+          els.cartItemsWrapper.classList.add('hidden');
+          els.cartOrderForm.classList.add('hidden');
+          els.cartDrawerFooter.classList.add('hidden');
+          els.cartItemsList.innerHTML = '';
+        } else {
+          els.cartEmptyView.classList.add('hidden');
+          els.cartItemsWrapper.classList.remove('hidden');
+          els.cartOrderForm.classList.remove('hidden');
+          els.cartDrawerFooter.classList.remove('hidden');
+
+          els.cartItemsList.innerHTML = lines
+            .map(
+              (line) => `
+              <div class="p-3 rounded-2xl bg-subtle/70 border border-hairline flex items-center justify-between gap-3">
+                <div class="min-w-0 flex-1">
+                  <h4 class="text-xs sm:text-sm font-bold text-ink truncate">
+                    ${getItemName(line)}
+                  </h4>
+                  <p class="text-[11px] text-muted mt-0.5">
+                    ${formatRupiah(line.price)} &times; ${line.qty} = <strong class="text-ink">${formatRupiah(line.subtotal)}</strong>
+                  </p>
+                </div>
+
+                <div class="inline-flex items-center gap-2 bg-surface border border-hairline rounded-full px-2 py-1 text-xs font-bold shrink-0">
+                  <button
+                    type="button"
+                    data-cart-action="dec"
+                    data-id="${line.id}"
+                    class="w-6 h-6 rounded-full bg-subtle hover:bg-ink hover:text-white flex items-center justify-center transition-colors"
+                    aria-label="Kurangi jumlah"
+                  >&minus;</button>
+                  <span class="min-w-[18px] text-center text-ink">${line.qty}</span>
+                  <button
+                    type="button"
+                    data-cart-action="inc"
+                    data-id="${line.id}"
+                    class="w-6 h-6 rounded-full bg-ink text-white hover:bg-charcoal flex items-center justify-center transition-colors"
+                    aria-label="Tambah jumlah"
+                  >+</button>
+                </div>
+              </div>
+            `
+            )
+            .join('');
+        }
+      }
+
+      // Modify Cart Item Quantity
+      function changeCartQty(itemId, delta) {
+        const dish = MENU_ITEMS.find((m) => m.id === itemId);
+        if (!dish) return;
+
+        const dict = I18N[state.lang] || I18N.ID;
+        const localizedName = getItemName(dish);
+        const prev = state.cart[itemId] || 0;
+        const next = prev + delta;
+
+        if (next <= 0) {
+          delete state.cart[itemId];
+          showToast((dict.toastRemoved || '{item} dihapus').replace('{item}', localizedName));
+        } else {
+          state.cart[itemId] = next;
+          if (prev === 0) {
+            showToast(`+ ${localizedName}`);
+          }
+        }
+
+        renderPopularStrip();
+        renderMenuGrid();
+        updateCartUI();
+      }
+
+      // Sync Selected Branch Across Header, Modal, and Cart Form
+      function setBranch(index) {
+        state.branchIndex = index;
+        const selectedBranch = BRANCHES[index] || BRANCHES[0];
+
+        els.activeBranchText.textContent = selectedBranch;
+        els.orderBranchSelect.value = selectedBranch;
+
+        els.branchOptionCards.forEach((card) => {
+          const cardIdx = Number(card.getAttribute('data-branch-card'));
+          const checkEl = card.querySelector('.branch-check');
+          if (cardIdx === index) {
+            card.classList.remove('border', 'border-hairline', 'bg-surface');
+            card.classList.add('border-2', 'border-ink', 'bg-subtle/40');
+            if (checkEl) checkEl.classList.remove('hidden');
+          } else {
+            card.classList.remove('border-2', 'border-ink', 'bg-subtle/40');
+            card.classList.add('border', 'border-hairline', 'bg-surface');
+            if (checkEl) checkEl.classList.add('hidden');
+          }
+        });
+      }
+
+      // Send Automatic Formatted Order to WhatsApp (+62 819-9998-9431)
+      function submitWhatsAppOrder() {
+        const { totalQty, grandTotal, lines } = getCartMetrics();
+        if (lines.length === 0) return;
+
+        const customerName = els.inputCustomerName.value.trim();
+        const tableOrAddress = els.inputTableAddress.value.trim();
+        const notes = els.inputOrderNotes.value.trim();
+        const branch = els.orderBranchSelect.value;
+
+        if (!customerName) {
+          els.cartValidationError.classList.remove('hidden');
+          els.inputCustomerName.focus();
+          els.inputCustomerName.classList.add('border-ink');
+          return;
+        }
+
+        els.cartValidationError.classList.add('hidden');
+
+        const orderId = 'TN-' + Math.floor(1000 + Math.random() * 9000);
+        const itemLines = lines
+          .map((item, i) => {
+            const localizedName = getItemName(item);
+            const displayLabel =
+              state.lang !== 'ID' && localizedName !== item.name
+                ? `${item.name} (${localizedName})`
+                : item.name;
+            return `${i + 1}. ${displayLabel} (${item.qty}x) = ${formatRupiah(item.subtotal)}`;
+          })
+          .join('\n');
+
+        const waMessage = [
+          `*PESANAN BARU — WARUNG TANPA NAMA*`,
+          `_"If Taste Could Speak, Name Would No Longer Matter"_`,
+          `No. Order: *${orderId}*`,
+          `Cabang: *${branch}*`,
+          `Metode: *${state.orderType}*`,
+          `Nama Pemesan: *${customerName}*`,
+          `Meja / Alamat: ${tableOrAddress || '-'}`,
+          `--------------------------------`,
+          `*Rincian Pesanan (${totalQty} Item):*`,
+          itemLines,
+          `--------------------------------`,
+          `*TOTAL PEMBAYARAN: ${formatRupiah(grandTotal)}*`,
+          notes ? `Catatan: _${notes}_` : '',
+          `\nMohon segera diproses ya Bli/Mbak, terima kasih!`,
+        ]
+          .filter(Boolean)
+          .join('\n');
+
+        const waUrl = `https://wa.me/${WA_PHONE}?text=${encodeURIComponent(waMessage)}`;
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      }
+
+      // Modal & Drawer Helpers
+      function toggleModal(modalEl, show) {
+        if (show) {
+          modalEl.classList.remove('hidden');
+          modalEl.classList.add('flex');
+          document.body.classList.add('overflow-hidden');
+        } else {
+          modalEl.classList.add('hidden');
+          modalEl.classList.remove('flex');
+          document.body.classList.remove('overflow-hidden');
+        }
+      }
+
+      // Bind All Events
+      function bindEvents() {
+        // Category Clicks
+        els.categoryScroller.addEventListener('click', (e) => {
+          const btn = e.target.closest('button[data-category]');
+          if (!btn) return;
+          state.activeCategory = btn.getAttribute('data-category');
+          renderCategories();
+          renderMenuGrid();
+        });
+
+        // View All Menu Buttons
+        els.viewAllMenuBtn.addEventListener('click', () => {
+          state.activeCategory = 'ALL';
+          renderCategories();
+          renderMenuGrid();
+          document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        els.showAllFilterBtn.addEventListener('click', () => {
+          state.activeCategory = 'ALL';
+          state.searchQuery = '';
+          els.searchInput.value = '';
+          els.clearSearchBtn.classList.add('hidden');
+          renderCategories();
+          renderMenuGrid();
+        });
+
+        // Search Input
+        els.searchInput.addEventListener('input', (e) => {
+          state.searchQuery = e.target.value;
+          if (state.searchQuery.trim().length > 0) {
+            els.clearSearchBtn.classList.remove('hidden');
+            state.activeCategory = 'ALL';
+            renderCategories();
+          } else {
+            els.clearSearchBtn.classList.add('hidden');
+          }
+          renderMenuGrid();
+        });
+
+        els.clearSearchBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          els.searchInput.value = '';
+          els.clearSearchBtn.classList.add('hidden');
+          state.activeCategory = 'Best Seller';
+          renderCategories();
+          renderMenuGrid();
+        });
+
+        els.resetSearchBtn.addEventListener('click', () => {
+          state.searchQuery = '';
+          els.searchInput.value = '';
+          els.clearSearchBtn.classList.add('hidden');
+          state.activeCategory = 'Best Seller';
+          renderCategories();
+          renderMenuGrid();
+        });
+
+        // Delegated Cart Add/Inc/Dec Buttons across Popular Strip, Menu Grid, and Cart Drawer
+        document.addEventListener('click', (e) => {
+          const actionBtn = e.target.closest('button[data-cart-action]');
+          if (!actionBtn) return;
+          const action = actionBtn.getAttribute('data-cart-action');
+          const id = actionBtn.getAttribute('data-id');
+          if (action === 'add' || action === 'inc') {
+            changeCartQty(id, 1);
+          } else if (action === 'dec') {
+            changeCartQty(id, -1);
+          }
+        });
+
+        // Language Modal Triggers
+        els.openLangBtn.addEventListener('click', () => toggleModal(els.langModal, true));
+        els.navLangBtn.addEventListener('click', () => toggleModal(els.langModal, true));
+        els.closeLangBtn.addEventListener('click', () => toggleModal(els.langModal, false));
+        els.langBackdrop.addEventListener('click', () => toggleModal(els.langModal, false));
+
+        els.langOptionsGrid.addEventListener('click', (e) => {
+          const langBtn = e.target.closest('button[data-select-lang]');
+          if (!langBtn) return;
+          const code = langBtn.getAttribute('data-select-lang');
+          applyLanguage(code);
+          toggleModal(els.langModal, false);
+        });
+
+        // Branch / Location Modal Triggers
+        els.branchSelectorBtn.addEventListener('click', () => toggleModal(els.locationModal, true));
+        els.heroLocationBtn.addEventListener('click', () => toggleModal(els.locationModal, true));
+        els.navLocationBtn.addEventListener('click', () => toggleModal(els.locationModal, true));
+        els.closeLocationBtn.addEventListener('click', () => toggleModal(els.locationModal, false));
+        els.locationBackdrop.addEventListener('click', () => toggleModal(els.locationModal, false));
+
+        els.branchOptionCards.forEach((card) => {
+          card.addEventListener('click', () => {
+            const idx = Number(card.getAttribute('data-branch-card'));
+            setBranch(idx);
+            toggleModal(els.locationModal, false);
+            const dict = I18N[state.lang] || I18N.ID;
+            showToast(dict.toastBranch || 'Cabang warung diperbarui');
+          });
+        });
+
+        els.orderBranchSelect.addEventListener('change', (e) => {
+          const idx = BRANCHES.indexOf(e.target.value);
+          if (idx >= 0) setBranch(idx);
+        });
+
+        // Cart Drawer Triggers
+        els.navCartBtn.addEventListener('click', () => toggleModal(els.cartDrawer, true));
+        els.closeCartBtn.addEventListener('click', () => toggleModal(els.cartDrawer, false));
+        els.cartBackdrop.addEventListener('click', () => toggleModal(els.cartDrawer, false));
+        els.cartBrowseBtn.addEventListener('click', () => {
+          toggleModal(els.cartDrawer, false);
+          document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        els.clearAllCartBtn.addEventListener('click', () => {
+          state.cart = {};
+          renderPopularStrip();
+          renderMenuGrid();
+          updateCartUI();
+          const dict = I18N[state.lang] || I18N.ID;
+          showToast(dict.toastCleared || 'Keranjang dikosongkan');
+        });
+
+        // Order Type Buttons
+        els.orderTypeBtns.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.orderType = btn.getAttribute('data-order-type');
+            els.orderTypeBtns.forEach((b) => {
+              if (b === btn) {
+                b.className =
+                  'order-type-btn py-2 px-2 rounded-xl border-2 border-ink bg-ink text-white text-[11px] font-bold text-center transition-all';
+              } else {
+                b.className =
+                  'order-type-btn py-2 px-2 rounded-xl border border-hairline bg-subtle text-ink text-[11px] font-semibold text-center transition-all';
+              }
+            });
+          });
+        });
+
+        // Clear validation message on typing name
+        els.inputCustomerName.addEventListener('input', () => {
+          if (els.inputCustomerName.value.trim()) {
+            els.cartValidationError.classList.add('hidden');
+          }
+        });
+
+        // WhatsApp Checkout Submit
+        els.sendWhatsappBtn.addEventListener('click', submitWhatsAppOrder);
+
+        // Bottom Nav Home & Menu Shortcuts
+        els.navHomeBtn.addEventListener('click', () => {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        els.navMenuBtn.addEventListener('click', () => {
+          state.activeCategory = 'ALL';
+          renderCategories();
+          renderMenuGrid();
+          document.getElementById('menu-section').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Escape Key to Close Any Open Modal/Drawer
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') {
+            toggleModal(els.langModal, false);
+            toggleModal(els.locationModal, false);
+            toggleModal(els.cartDrawer, false);
+          }
+        });
+      }
+
+      // Initialize App
+      function init() {
+        renderLanguageOptions();
+        renderCategories();
+        renderPopularStrip();
+        renderMenuGrid();
+        updateCartUI();
+        setBranch(0);
+        bindEvents();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
